@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>DOT FRONTIER</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101028;--panel:#1b1b44;--line:#ffffff;--gold:#ffd54a;--green:#5be37d;--pink:#ff6fb5;--dim:#8f94c9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:'DotGothic16',monospace;overflow:hidden}
+#map{position:absolute;inset:0;background:#1d2a2a}
+.leaflet-tile-pane{filter:saturate(.55) contrast(1.2) brightness(.92) sepia(.3) hue-rotate(40deg)}
+.leaflet-tile{image-rendering:pixelated}
+.leaflet-control-attribution{font-size:9px!important;opacity:.7}
+.leaflet-control-zoom{display:none}
+
+.box{background:var(--panel);border:3px solid var(--line);box-shadow:0 0 0 3px #000,4px 4px 0 3px #000;image-rendering:pixelated}
+#hud{position:absolute;z-index:1000;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;padding:8px 10px}
+#hud .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#lv{color:var(--gold);font-size:20px}
+#title{font-size:14px;color:var(--green)}
+#bar{height:12px;background:#000;border:2px solid #fff;margin:5px 0 4px}
+#barfill{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,#ffb300 6px 8px);transition:width .4s steps(8)}
+.small{font-size:12px;color:var(--dim)}
+#status{position:absolute;z-index:1000;top:calc(104px + env(safe-area-inset-top));left:12px;font-size:11px;padding:3px 7px;background:#000c;border:2px solid #fff}
+#toasts{position:absolute;z-index:1000;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.toast{padding:7px 10px;font-size:13px;animation:pop .25s steps(4)}
+.toast.gold{border-color:var(--gold);color:var(--gold)}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+#btns{position:absolute;z-index:1000;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px}
+button{font-family:inherit;font-size:14px;color:#fff;background:var(--panel);border:3px solid #fff;box-shadow:0 0 0 3px #000,3px 3px 0 3px #000;padding:10px 6px;flex:1;cursor:pointer}
+button:active{transform:translate(2px,2px);box-shadow:0 0 0 3px #000}
+button.on{background:#7a1f4f;border-color:var(--pink)}
+button.primary{background:#1e6b34;border-color:var(--green)}
+button.danger{background:#6b1e1e;border-color:#ff6b6b}
+
+.mk{position:relative;width:32px;height:32px}
+.mk img{width:32px;height:32px;image-rendering:pixelated;display:block;animation:bob 1.2s steps(2) infinite}
+.mk.done img{opacity:.45;animation:none;filter:grayscale(.6)}
+.mk .star{position:absolute;right:-6px;top:-8px;color:var(--gold);font-size:16px;text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.mk .nm{position:absolute;left:50%;top:34px;transform:translateX(-50%);white-space:nowrap;font-size:10px;background:#000b;padding:1px 4px;border:1px solid #fff;display:none}
+.leaflet-zoom-level-high .mk .nm{display:block}
+@keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.me img{width:40px;height:40px;image-rendering:pixelated;display:block;filter:drop-shadow(0 4px 0 #0008)}
+
+#modal{position:absolute;inset:0;z-index:2000;background:#000a;display:none;align-items:center;justify-content:center;padding:16px}
+#modal .box{width:100%;max-width:420px;max-height:80vh;display:flex;flex-direction:column;padding:12px}
+#mlist{overflow:auto;margin:8px 0;font-size:13px;line-height:1.7}
+#mlist div{border-bottom:1px dashed #fff4;padding:2px 0;display:flex;justify-content:space-between;gap:8px}
+#title-screen{position:absolute;inset:0;z-index:3000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+#title-screen h1{margin:0;font-size:34px;color:var(--gold);text-shadow:3px 3px 0 #a33,6px 6px 0 #000;letter-spacing:2px;line-height:1.2}
+#title-screen p{margin:0;color:var(--dim);font-size:13px;line-height:1.8}
+#start{max-width:240px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.6}}
+#lvup{position:absolute;inset:0;z-index:2500;display:none;align-items:center;justify-content:center;pointer-events:none}
+#lvup span{font-size:40px;color:var(--gold);text-shadow:3px 3px 0 #a33,6px 6px 0 #000;animation:zoom .9s steps(6) both;text-align:center;line-height:1.3}
+@keyframes zoom{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:0}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="hud" class="box">
+  <div class="row"><span id="lv">LV1</span><span id="title">みならい</span></div>
+  <div id="bar"><i id="barfill"></i></div>
+  <div class="row small"><span id="xptxt"></span><span id="stats"></span></div>
+</div>
+<div id="status">GPS: まち</div>
+<div id="toasts"></div>
+<div id="btns">
+  <button id="btn-me">げんざいち</button>
+  <button id="btn-log">きろく</button>
+  <button id="btn-debug">デバッグ</button>
+</div>
+
+<div id="modal"><div class="box">
+  <div style="color:var(--gold)">★ ぼうけんのしょ</div>
+  <div class="small" id="msum" style="margin-top:4px"></div>
+  <div id="mlist"></div>
+  <div style="display:flex;gap:8px">
+    <button id="m-reset" class="danger">リセット</button>
+    <button id="m-close" class="primary">とじる</button>
+  </div>
+</div></div>
+
+<div id="lvup"><span id="lvup-t"></span></div>
+
+<div id="title-screen">
+  <h1>DOT<br>FRONTIER</h1>
+  <p>まちを歩いて、ドットの地図をひらこう。<br>公園・お店・神社がチェックポイント。<br>歩くほど霧がはれて、経験値がたまる。</p>
+  <button id="start" class="primary">▶ START</button>
+  <p style="font-size:11px">位置情報の許可が必要です</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(() => {
+'use strict';
+/* ---------- 定数 ---------- */
+const DLAT = 0.0009, DLNG = 0.0011;            // 約100mマス
+const TYPES = {
+  park:  {xp:30, r:80, label:'公園',     name:'公園'},
+  mall:  {xp:50, r:60, label:'商業施設', name:'モール・百貨店'},
+  super: {xp:20, r:45, label:'スーパー', name:'スーパー'},
+  conv:  {xp:10, r:40, label:'コンビニ', name:'コンビニ'},
+  shrine:{xp:25, r:50, label:'神社・寺', name:'神社・寺'}
+};
+const CELL_XP = 2;
+const TITLES = ['みならい','さんぽしゃ','たんけんか','ぼうけんしゃ','かいたくし','ベテラン','きょうしゃ','でんせつ'];
+const OVERPASS = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+
+/* ---------- ドット絵 ---------- */
+const SPR = {
+  me: {pal:{h:'#d62839',s:'#f5c28a',e:'#222',b:'#2a6fdb',l:'#4a3b2a'},
+    g:['..hhhh..','.hhhhhh.','.ssssss.','.sesses.','.ssssss.','..bbbb..','.bbbbbb.','..l..l..']},
+  park: {pal:{g:'#3cb043',G:'#2a8a33',t:'#7a4a21'},
+    g:['..gggg..','.gGgggg.','gggGgggg','.gggGgg.','..gggg..','...tt...','...tt...','..tttt..']},
+  mall: {pal:{p:'#e0409a',w:'#f2f2f2',b:'#7cc8ff',d:'#6b4a2b'},
+    g:['.pppppp.','pppppppp','wwwwwwww','wbwwwwbw','wwwwwwww','wbwddwbw','wwwddwww','wwwddwww']},
+  super:{pal:{r:'#2f9e44',w:'#f2f2f2',b:'#7cc8ff',d:'#6b4a2b',o:'#555'},
+    g:['........','rwrwrwrw','rwrwrwrw','wwwwwwww','wbbwwddw','wbbwwddw','wwwwwddw','oooooooo']},
+  conv: {pal:{r:'#e8590c',w:'#f2f2f2',b:'#7cc8ff',d:'#6b4a2b',o:'#555'},
+    g:['........','rwrwrwrw','rwrwrwrw','wwwwwwww','wbbwwddw','wbbwwddw','wwwwwddw','oooooooo']},
+  shrine:{pal:{r:'#e03131'},
+    g:['rrrrrrrr','.rrrrrr.','..r..r..','rrrrrrrr','..r..r..','..r..r..','..r..r..','..r..r..']}
+};
+const sprCache = {};
+function sprite(key){
+  if(sprCache[key]) return sprCache[key];
+  const s = SPR[key], c = document.createElement('canvas');
+  c.width = 8; c.height = s.g.length;
+  const x = c.getContext('2d');
+  s.g.forEach((row,y)=>[...row].forEach((ch,i)=>{ if(ch!=='.'){ x.fillStyle=s.pal[ch]; x.fillRect(i,y,1,1);} }));
+  return sprCache[key] = c.toDataURL();
+}
+
+/* ---------- 保存データ ---------- */
+let debug = false;
+const key = () => 'dotfrontier_v1' + (debug ? '_debug' : '');
+let S = load();
+function load(){
+  try{
+    const o = JSON.parse(localStorage.getItem(key()) || 'null');
+    if(o) return {xp:o.xp||0, cells:new Set(o.cells||[]), visits:o.visits||{}};
+  }catch(e){}
+  return {xp:0, cells:new Set(), visits:{}};
+}
+function save(){
+  try{ localStorage.setItem(key(), JSON.stringify({xp:S.xp, cells:[...S.cells], visits:S.visits})); }catch(e){}
+}
+
+/* ---------- レベル ---------- */
+const lvOf = xp => Math.floor(Math.sqrt(xp/25)) + 1;
+const xpFor = lv => 25 * (lv-1) * (lv-1);
+
+/* ---------- 地図 ---------- */
+const map = L.map('map',{center:[35.6812,139.7671],zoom:17,minZoom:15,maxZoom:18,zoomControl:false,attributionControl:true});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  tileSize:512, zoomOffset:-1, minZoom:15, maxZoom:18,
+  attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(map);
+
+/* 霧 */
+map.createPane('fog').style.zIndex = 450;
+const fog = document.createElement('canvas');
+fog.style.position = 'absolute';
+map.getPane('fog').appendChild(fog);
+const fctx = fog.getContext('2d');
+function drawFog(){
+  const sz = map.getSize();
+  if(fog.width!==sz.x || fog.height!==sz.y){ fog.width=sz.x; fog.height=sz.y; }
+  L.DomUtil.setPosition(fog, map.containerPointToLayerPoint([0,0]));
+  fctx.clearRect(0,0,fog.width,fog.height);
+  fctx.fillStyle = 'rgba(12,14,40,0.62)';
+  fctx.fillRect(0,0,fog.width,fog.height);
+  const b = map.getBounds();
+  const ix0 = Math.floor(b.getWest()/DLNG), ix1 = Math.floor(b.getEast()/DLNG);
+  const iy0 = Math.floor(b.getSouth()/DLAT), iy1 = Math.floor(b.getNorth()/DLAT);
+  for(let ix=ix0; ix<=ix1; ix++) for(let iy=iy0; iy<=iy1; iy++){
+    if(!S.cells.has(ix+','+iy)) continue;
+    const p1 = map.latLngToContainerPoint([(iy+1)*DLAT, ix*DLNG]);
+    const p2 = map.latLngToContainerPoint([iy*DLAT, (ix+1)*DLNG]);
+    const x = Math.floor(p1.x), y = Math.floor(p1.y);
+    fctx.clearRect(x, y, Math.ceil(p2.x)-x+1, Math.ceil(p2.y)-y+1);
+  }
+}
+map.on('move zoom moveend zoomend resize viewreset', drawFog);
+
+/* ---------- スポット ---------- */
+const spots = new Map();          // id -> {id,type,name,lat,lng}
+const markers = new Map();
+try{ (JSON.parse(localStorage.getItem('dotfrontier_spots')||'[]')).forEach(s=>spots.set(s.id,s)); }catch(e){}
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function spotIcon(sp){
+  const done = !!S.visits[sp.id];
+  return L.divIcon({className:'', iconSize:[32,32], iconAnchor:[16,16],
+    html:`<div class="mk ${done?'done':''}"><img src="${sprite(sp.type)}">${done?'<span class="star">★</span>':''}<span class="nm">${esc(sp.name)}</span></div>`});
+}
+function addMarker(sp){
+  if(markers.has(sp.id)) { markers.get(sp.id).setIcon(spotIcon(sp)); return; }
+  markers.set(sp.id, L.marker([sp.lat,sp.lng],{icon:spotIcon(sp),zIndexOffset:100}).addTo(map));
+}
+function refreshMarkers(){ markers.forEach(m=>m.remove()); markers.clear(); spots.forEach(addMarker); }
+function persistSpots(){
+  try{ localStorage.setItem('dotfrontier_spots', JSON.stringify([...spots.values()].slice(-1500))); }catch(e){}
+}
+
+let lastFetch = null;
+async function fetchSpots(lat,lng,force){
+  if(!force && lastFetch && dist(lat,lng,lastFetch[0],lastFetch[1]) < 400) return;
+  lastFetch = [lat,lng];
+  setStatus('スポットたんさく中…');
+  const R = 900, a = `(around:${R},${lat},${lng})`;
+  const q = `[out:json][timeout:20];(
+    nwr["leisure"~"^(park|garden)$"]["name"]${a};
+    nwr["shop"~"^(mall|department_store)$"]${a};
+    nwr["shop"="supermarket"]["name"]${a};
+    nwr["shop"="convenience"]["name"]${a};
+    nwr["amenity"="place_of_worship"]["name"]${a};
+  );out center tags 300;`;
+  for(const ep of OVERPASS){
+    try{
+      const r = await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(q)});
+      if(!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      let n = 0;
+      j.elements.forEach(el=>{
+        const t = el.tags||{}, la = el.lat ?? el.center?.lat, lo = el.lon ?? el.center?.lon;
+        if(la==null) return;
+        let type = null;
+        if(/^(park|garden)$/.test(t.leisure)) type='park';
+        else if(/^(mall|department_store)$/.test(t.shop)) type='mall';
+        else if(t.shop==='supermarket') type='super';
+        else if(t.shop==='convenience') type='conv';
+        else if(t.amenity==='place_of_worship') type='shrine';
+        if(!type) return;
+        const id = el.type[0]+el.id;
+        if(spots.has(id)) return;
+        const sp = {id,type,name:t['name:ja']||t.name||TYPES[type].label,lat:la,lng:lo};
+        spots.set(id,sp); addMarker(sp); n++;
+      });
+      persistSpots();
+      setStatus(debug?'DEBUG: マップをタップでいどう':'GPS: OK ／ スポット+'+n);
+      return;
+    }catch(e){ /* 次のエンドポイントへ */ }
+  }
+  lastFetch = null;
+  setStatus('スポット取得しっぱい（通信を確認）');
+}
+
+/* ---------- プレイヤー ---------- */
+const meMarker = L.marker([35.6812,139.7671],{
+  icon:L.divIcon({className:'',iconSize:[40,40],iconAnchor:[20,20],html:`<div class="me"><img src="${sprite('me')}"></div>`}),
+  zIndexOffset:1000, interactive:false
+});
+let pos = null, follow = true;
+map.on('dragstart', ()=>{ follow = false; });
+
+function onPosition(lat,lng,acc){
+  pos = {lat,lng,acc};
+  if(!meMarker._map) meMarker.addTo(map);
+  meMarker.setLatLng([lat,lng]);
+  if(follow) map.setView([lat,lng], map.getZoom(), {animate:true});
+  if(acc <= 100) reveal(lat,lng);
+  if(acc <= 80) checkSpots(lat,lng);
+  fetchSpots(lat,lng);
+  updateHud(); save();
+}
+
+function reveal(lat,lng){
+  const cx = Math.floor(lng/DLNG), cy = Math.floor(lat/DLAT);
+  let n = 0;
+  for(let dx=-1; dx<=1; dx++) for(let dy=-1; dy<=1; dy++){
+    const k = (cx+dx)+','+(cy+dy);
+    if(!S.cells.has(k)){ S.cells.add(k); n++; }
+  }
+  if(n){ gain(n*CELL_XP); toast(`新しいエリアをかいたく！ ${n}マス +${n*CELL_XP}XP`); drawFog(); }
+}
+
+function checkSpots(lat,lng){
+  const now = Date.now();
+  spots.forEach(sp=>{
+    const T = TYPES[sp.type];
+    if(dist(lat,lng,sp.lat,sp.lng) > T.r) return;
+    const v = S.visits[sp.id];
+    let xp = 0;
+    if(!v){ xp = T.xp; S.visits[sp.id] = {name:sp.name,type:sp.type,t:now,n:1}; }
+    else if(now - v.t > 864e5){ xp = Math.floor(T.xp/4); v.t = now; v.n++; }
+    if(xp){
+      toast(`★ ${sp.name} にチェックイン！ +${xp}XP`, true);
+      beep([660,880]);
+      gain(xp);
+      addMarker(sp);
+    }
+  });
+}
+
+function gain(xp){
+  const before = lvOf(S.xp);
+  S.xp += xp;
+  const after = lvOf(S.xp);
+  if(after > before){
+    const el = document.getElementById('lvup'), t = document.getElementById('lvup-t');
+    t.innerHTML = `LEVEL UP!<br>LV ${after}`;
+    el.style.display='flex'; t.style.animation='none'; void t.offsetWidth; t.style.animation='';
+    setTimeout(()=>el.style.display='none', 950);
+    beep([523,659,784,1047], .12);
+  }
+}
+
+/* ---------- HUD ---------- */
+const $ = id => document.getElementById(id);
+function updateHud(){
+  const lv = lvOf(S.xp), lo = xpFor(lv), hi = xpFor(lv+1);
+  $('lv').textContent = 'LV'+lv;
+  $('title').textContent = TITLES[Math.min(lv-1, TITLES.length-1)];
+  $('barfill').style.width = ((S.xp-lo)/(hi-lo)*100)+'%';
+  $('xptxt').textContent = `XP ${S.xp} / つぎまで ${hi-S.xp}`;
+  $('stats').textContent = `踏破${S.cells.size}マス ★${Object.keys(S.visits).length}`;
+}
+function setStatus(t){ $('status').textContent = t; }
+function toast(msg, gold){
+  const d = document.createElement('div');
+  d.className = 'toast box' + (gold?' gold':'');
+  d.textContent = msg;
+  const c = $('toasts'); c.appendChild(d);
+  while(c.children.length > 3) c.firstChild.remove();
+  setTimeout(()=>d.remove(), 3800);
+}
+
+/* ---------- 音 ---------- */
+let ac = null;
+function beep(freqs, dur=.09){
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,i)=>{
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'square'; o.frequency.value = f;
+      g.gain.setValueAtTime(.05, ac.currentTime + i*dur);
+      g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + (i+1)*dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(ac.currentTime + i*dur); o.stop(ac.currentTime + (i+1)*dur);
+    });
+  }catch(e){}
+}
+
+/* ---------- ユーティリティ ---------- */
+function dist(a,b,c,d){
+  const R = 6371000, p = Math.PI/180;
+  const x = Math.sin((c-a)*p/2)**2 + Math.cos(a*p)*Math.cos(c*p)*Math.sin((d-b)*p/2)**2;
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+
+/* ---------- GPS ---------- */
+let watchId = null;
+function startGps(){
+  if(!navigator.geolocation){ setStatus('GPS非対応 → デバッグで遊べます'); return; }
+  setStatus('GPS: そくい中…');
+  watchId = navigator.geolocation.watchPosition(p=>{
+    if(debug) return;
+    setStatus(`GPS: OK（±${Math.round(p.coords.accuracy)}m）`);
+    onPosition(p.coords.latitude, p.coords.longitude, p.coords.accuracy);
+  }, e=>{
+    setStatus(e.code===1 ? '位置情報が許可されていません' : 'GPS: 取得できません');
+  }, {enableHighAccuracy:true, maximumAge:5000, timeout:20000});
+}
+
+/* ---------- UI ---------- */
+$('start').onclick = () => { $('title-screen').style.display='none'; beep([392,523,659]); startGps(); };
+$('btn-me').onclick = () => {
+  follow = true;
+  if(pos) map.setView([pos.lat,pos.lng], 17, {animate:true});
+  else toast('現在地をまだ取得できていません');
+};
+$('btn-debug').onclick = () => {
+  save(); debug = !debug; S = load();
+  $('btn-debug').classList.toggle('on', debug);
+  refreshMarkers(); updateHud(); drawFog();
+  setStatus(debug ? 'DEBUG: マップをタップでいどう（別セーブ）' : 'GPS: 通常モード');
+  toast(debug ? 'デバッグON：タップした場所へワープ' : 'デバッグOFF');
+};
+map.on('click', e => { if(debug){ follow = true; onPosition(e.latlng.lat, e.latlng.lng, 5); } });
+
+$('btn-log').onclick = () => {
+  const vs = Object.values(S.visits).sort((a,b)=>b.t-a.t);
+  $('msum').textContent = `LV${lvOf(S.xp)} ／ XP ${S.xp} ／ 踏破 ${S.cells.size}マス（約${(S.cells.size*0.01).toFixed(2)}km²） ／ チェックイン ${vs.length}`;
+  $('mlist').innerHTML = vs.length
+    ? vs.map(v=>`<div><span>★ ${esc(v.name)}</span><span style="color:var(--dim)">${TYPES[v.type].label}${v.n>1?' ×'+v.n:''}</span></div>`).join('')
+    : '<div style="color:var(--dim)">まだチェックインがありません。まちへ出よう！</div>';
+  $('modal').style.display = 'flex';
+};
+$('m-close').onclick = () => $('modal').style.display = 'none';
+$('m-reset').onclick = () => {
+  if(confirm('このモードのセーブデータを消します。よろしいですか？')){
+    S = {xp:0, cells:new Set(), visits:{}}; save();
+    refreshMarkers(); updateHud(); drawFog();
+    $('modal').style.display = 'none';
+  }
+};
+
+/* ---------- 初期化 ---------- */
+spots.forEach(addMarker);
+updateHud(); drawFog();
+})();
+</script>
+</body>
+</html>
