@@ -1,5 +1,19 @@
 const SERVICES = [
   {
+    icon: '🏗️',
+    name: 'まるっと建設',
+    desc: '小規模建設会社向けに、毎月の書類仕事を楽にする道具と読み物を提供するサービス。銀行・カード明細を入れるだけで工事ごとの原価が見える『まるっと原価表』と、デジタル化の始め方をまとめた『AI導入まるわかりガイド』を、ココナラで提供します。',
+    status: 'soon',
+    href: 'https://coconala.com/users/6427177'
+  },
+  {
+    icon: '🤖',
+    name: 'AIツール情報の発信',
+    desc: 'X（@aitoolmedia）で、AIツールの使い方や検証結果を発信しています。実際に使って測った数字をもとに、仕事に効くAI活用を分かりやすく届けます。',
+    status: 'live',
+    href: 'https://x.com/aitoolmedia'
+  },
+  {
     icon: '📈',
     name: 'Sector Nexus',
     desc: 'セクター分析を軸にしたトレード支援アプリ。市場の流れを可視化し、投資判断をサポートします。リアルタイムデータをもとに、自分だけの分析環境を構築できます。',
@@ -22,7 +36,7 @@ const SERVICES = [
   }
 ];
 
-const BADGE_LABELS = { dev: 'In Development' };
+const BADGE_LABELS = { dev: 'In Development', live: '運用中', soon: '近日公開' };
 
 function renderServices(containerId, { placeholder = false } = {}) {
   const el = document.getElementById(containerId);

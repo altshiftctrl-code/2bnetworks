@@ -214,3 +214,13 @@ footer p {
   nav { gap: 20px; }
   .services-grid { grid-template-columns: 1fr; }
 }
+
+.badge-live {
+  background: #d3f2e3;
+  color: #0a5c36;
+}
+
+.badge-soon {
+  background: #dbeafe;
+  color: #1e40af;
+}
