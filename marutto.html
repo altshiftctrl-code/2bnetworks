@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>まるっと建設｜小規模建設会社の原価表・安全書類・写真台帳</title>
+    <meta name="description" content="まるっと建設（by 2bnetworks）は、工務店・リフォーム・専門工事・一人親方のためのサービスです。原価の集計、工事写真の整理、安全書類の確認。月末と提出前の見落としに印をつけて返します。道具はパソコンの中で動き、会社の数字は外に出ません。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #FFFFFF;
+        --surface: #FFFFFF;
+        --ink: #141414;
+        --muted: #55534C;
+        --accent: #FFB800;
+        --accent-dark: #D99A00;
+        --accent-ink: #141414;
+        --accent2: #141414;
+        --line: #E3DECB;
+        --line-dark: #141414;
+        --accent-soft: #FFECB3;
+        --accent2-soft: #F2F1EC;
+        --warn-soft: #FDECEC;
+        --warn-ink: #B3402E;
+        --hazard: repeating-linear-gradient(45deg, var(--accent) 0 14px, #141414 14px 28px);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
+      body {
+        margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+        line-height: 1.8; font-size: 16px; -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .rounded { font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif; }
+      img { max-width: 100%; }
+      a { color: var(--accent2); }
+      button, [role="button"], summary { min-height: 2.25rem; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+      /* ヘッダー：黒ベタ＋下にハザード帯 */
+      header.site { position: sticky; top: 0; z-index: 50; background: var(--ink); border-bottom: none; }
+      header.site .brand { color: #fff; }
+      header.site .brand .by { color: #CFC9B8; }
+      header.site nav.main a { color: #fff; }
+      header.site::after { content:""; display:block; height:9px; background: var(--hazard); }
+      .site-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 12px; }
+      .brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: var(--ink); }
+      .brand .mark { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; border: 2px solid var(--ink); background: var(--accent); color: var(--accent-ink); font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 19px; align-self: center; }
+      .brand .name { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 21px; }
+      .brand .by { font-size: 12px; color: var(--muted); font-weight: 500; }
+      nav.main { display: flex; gap: 2px; flex-wrap: wrap; }
+      nav.main a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 11px; min-height: 36px; display: inline-flex; align-items: center; border-bottom: 3px solid transparent; }
+      nav.main a:hover { border-bottom-color: var(--accent); }
+      @media (max-width: 640px) { nav.main { display: none; } }
+
+      /* ヒーロー：黒の面に黄色を効かせる */
+      .hero { padding: 52px 0 44px; background: var(--ink); color: #fff; position: relative; }
+      .hero::after { content:""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--hazard); }
+      .hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 44px; align-items: center; }
+      .hero-grid > * { min-width: 0; }
+      @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 30px; } }
+      .hero .audience { display: inline-block; background: var(--accent); border: 2px solid var(--accent); border-radius: 4px; padding: 5px 12px; font-size: 13px; font-weight: 800; color: var(--ink); margin-bottom: 20px; transform: rotate(-0.6deg); }
+      .hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.32; font-weight: 800; margin: 0 0 10px; color: #fff; }
+      .hero h1 .hl { background: var(--accent); color: var(--ink); padding: 0 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+      .hero .sub-name { font-size: 14px; color: var(--accent); font-weight: 700; margin: 0 0 16px; }
+      .hero p.lead { font-size: 17px; margin: 0 0 14px; max-width: 32em; color: #F7F4EA; }
+      .hero p.lead2 { font-size: 15px; color: #D8D3C2; margin: 0 0 26px; max-width: 32em; }
+      .hero .btn-ghost { background: transparent; color: #fff; border-color: #fff; }
+      .hero .btn-primary { border-color: #fff; box-shadow: 3px 3px 0 rgba(255,255,255,.55); }
+      /* キャラクター：黄色い丸パネルに大きく */
+      .hero-chara { background: var(--accent); border: 3px solid #000; border-radius: 18px; padding: 22px 18px 0; overflow: hidden; box-shadow: 8px 8px 0 rgba(255,184,0,.28); position: relative; }
+      .hero-chara svg { width: 100%; height: auto; display: block; }
+      .chara-name-tag { position: absolute; top: 14px; left: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--ink); border: 2px solid #000; border-radius: 999px; padding: 5px 12px 6px; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 14px; line-height: 1.3; box-shadow: 2px 2px 0 #000; transform: rotate(-2deg); }
+      .chara-name-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); border: 1.5px solid #000; flex: 0 0 auto; }
+      .hero-chara .chara-strip { height: 14px; margin: 6px -18px 0; background: var(--hazard); border-top: 3px solid #000; }
+      @media (max-width: 860px) { .hero-chara { max-width: 420px; } }
+      .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; padding: 12px 24px; font-weight: 800; font-size: 16px; text-decoration: none; cursor: pointer; min-height: 48px; font-family: "M PLUS Rounded 1c", sans-serif; }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+      .btn-primary:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+      .btn-ghost { background: var(--surface); color: var(--ink); border: 2px solid var(--ink); }
+      .hero .note { font-size: 13px; color: #CFC9B8; margin-top: 16px; border-left: 3px solid var(--accent); padding-left: 10px; }
+      /* キャラクター共通：小サイズ配置用 */
+      .chara-inline { flex: 0 0 auto; width: 128px; }
+      .chara-inline svg { width: 100%; height: auto; display: block; }
+      @media (max-width: 640px) { .chara-inline { width: 96px; } }
+
+      /* PC完結の約束バンド：ヒーロー直下、サービス全体の約束 */
+      .pc-promise { background: var(--ink); color: #FFF9EC; border-radius: 10px; padding: 26px 24px 20px; display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin: 4px 0 12px; position: relative; overflow: hidden; }
+      .pc-promise::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(45deg, var(--accent) 0 14px, #2B2B2B 14px 28px); }
+      .pc-promise .pp-badge { background: var(--accent); color: var(--ink); font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 13.5px; border-radius: 4px; padding: 5px 12px; white-space: nowrap; }
+      .pc-promise p { margin: 0; font-size: 15.5px; flex: 1 1 480px; line-height: 1.75; }
+      .pc-promise p b { color: var(--accent); }
+
+      /* デモカード：掲示物のような硬い影 */
+      .demo-card { background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 6px 6px 0 rgba(43,43,43,.14); padding: 20px 22px 18px; max-width: 100%; margin-top: 8px; }
+      @media (max-width: 480px) {
+        .demo-card { padding: 16px 12px; }
+        table.demo { font-size: 12.5px; table-layout: fixed; }
+        table.demo th, table.demo td { padding: 8px 5px; overflow-wrap: anywhere; }
+        table.demo th:nth-child(1), table.demo td:nth-child(1) { width: 27%; }
+        table.demo th:nth-child(2), table.demo td:nth-child(2) { width: 21%; }
+        table.demo th:nth-child(3), table.demo td:nth-child(3) { width: 21%; }
+        table.demo th:nth-child(4), table.demo td:nth-child(4) { width: 31%; }
+        table.demo td.num { font-size: 12px; }
+        .flag { white-space: normal; text-align: center; line-height: 1.35; font-size: 10.5px; padding: 2px 6px; }
+        .hero .audience { font-size: 12.5px; }
+      }
+      .demo-card h3 { margin: 0 0 2px; font-size: 17px; }
+      .demo-card .cap { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+      .demo-flow { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; flex-wrap: wrap; font-size: 13.5px; font-weight: 700; }
+      .chip { background: var(--accent-soft); border: 1.5px dashed #9A7B1E; border-radius: 4px; padding: 7px 12px; }
+      .chip.green { background: var(--accent2-soft); border: 1.5px solid var(--accent2); color: var(--accent2); }
+      .demo-flow .arrow { font-weight: 800; color: var(--muted); }
+      table.demo { width: 100%; border-collapse: collapse; font-size: 14px; }
+      table.demo th, table.demo td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+      table.demo th { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+      table.demo td.num, table.demo th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .flag { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 3px; padding: 2px 8px; opacity: 0; transform: scale(0.85) rotate(-1deg); transition: opacity .35s, transform .35s; white-space: nowrap; }
+      .flag.suspect { background: #FFF0C2; color: #7A5600; border: 1.5px solid #9A7B1E; }
+      .flag.loss { background: var(--warn-soft); color: var(--warn-ink); border: 1.5px solid #C96A55; }
+      .flag.ok { background: var(--accent2-soft); color: var(--accent2); border: 1.5px solid var(--accent2); }
+      .demo-card.show-flags .flag { opacity: 1; transform: scale(1) rotate(-1deg); }
+      .demo-card.show-flags tr.row-suspect { background: #FFFBEB; }
+      .demo-card.show-flags tr.row-loss { background: #FDF3F1; }
+      .demo-toggle { margin-top: 16px; width: 100%; }
+      .demo-card .demo-note { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
+
+      /* セクション：左寄せ、余白も見出しも揃えない */
+      section.block { padding: 64px 0 10px; }
+      section.block.tight { padding-top: 38px; }
+      section.block.wide-gap { padding-top: 84px; }
+      .sec-head { margin-bottom: 26px; max-width: 680px; }
+      .sec-head h2 { font-size: clamp(25px, 3.8vw, 33px); font-weight: 800; margin: 0 0 10px; line-height: 1.35; }
+      .sec-head h2 .bar { box-shadow: inset 0 -12px 0 var(--accent); padding: 0 2px; }
+      .sec-head p { color: #45483F; margin: 0; font-size: 15.5px; }
+      .sec-head p + p { margin-top: 6px; }
+
+      /* 商品：タブで切り替え、パネルはカードの体裁をそのまま使う */
+      .tab-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      .tab-btn { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 15.5px; color: var(--ink); background: var(--surface); border: 2px solid var(--ink); border-radius: 8px; padding: 11px 16px; cursor: pointer; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+      .tab-btn .tab-name { min-width: 0; }
+      .tab-btn:hover { background: var(--accent-soft); }
+      .tab-btn[aria-selected="true"] { background: var(--accent); }
+      .tab-btn .tab-uc { font-size: 11px; font-weight: 800; background: var(--ink); color: var(--accent); border-radius: 3px; padding: 2px 7px; white-space: nowrap; }
+      .tab-panel[hidden] { display: none; }
+      .tab-panel .demo-card { margin: 2px 0 18px; }
+      @media (max-width: 640px) {
+        .tab-btn { flex: 1 1 calc(50% - 8px); font-size: 14.5px; padding: 10px 8px; row-gap: 5px; }
+        .tab-btn .tab-name { order: 3; flex: 1 1 100%; text-align: center; line-height: 1.4; }
+        .tab-btn .tab-role { order: 1; }
+        .tab-btn .tab-uc { order: 2; }
+      }
+      .product { background: var(--surface); border: 1.5px solid var(--line-dark); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; }
+      .product .p-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+      .label-box { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 34px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 5px; background: var(--accent-soft); font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 14px; }
+      .label-box.green { background: var(--accent2-soft); border-color: var(--accent2); color: var(--accent2); }
+      .badge { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 3px; padding: 3px 10px; white-space: nowrap; }
+      .badge.soon { background: var(--accent); color: var(--accent-ink); border: 1.5px solid var(--ink); }
+      .badge.uc { background: var(--ink); color: var(--accent); }
+      .product h3 { font-size: 21px; margin: 2px 0 6px; font-weight: 800; }
+      .product .kind { font-size: 12.5px; color: var(--accent2); font-weight: 800; margin: 0 0 6px; letter-spacing: .04em; }
+      .product p.desc { margin: 0 0 12px; font-size: 15px; }
+      .product ul.points { margin: 0 0 18px; padding: 0; list-style: none; font-size: 14.5px; }
+      .product ul.points li { padding: 6px 0 6px 20px; position: relative; }
+      .product ul.points li::before { content: ""; position: absolute; left: 1px; top: 15px; width: 8px; height: 8px; background: var(--accent); border: 1.5px solid var(--ink); }
+      .product .price-box { margin-top: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px 15px; }
+      .product .price-box .row { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; padding: 3px 0; }
+      .product .price-box .row b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .product .price-box .planned { font-size: 12px; color: var(--muted); margin-top: 6px; }
+      .hazard { height: 13px; margin: -24px -24px 16px; border-bottom: 1.5px solid var(--ink); border-top-left-radius: 8.5px; border-top-right-radius: 8.5px; background: repeating-linear-gradient(45deg, var(--accent) 0 16px, #2B2B2B 16px 32px); }
+      .product.uc-card { background: #FFFDF4; overflow: hidden; }
+      .uc-msg { background: var(--accent-soft); border: 1.5px dashed #9A7B1E; border-radius: 6px; padding: 11px 13px; font-size: 13.5px; margin-bottom: 14px; }
+      .uc-msg .uc-title { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; display: block; margin-bottom: 2px; }
+
+      /* タブの役割ラベル */
+      .tab-btn .tab-role { font-size: 11px; font-weight: 800; border-radius: 3px; padding: 2px 7px; white-space: nowrap; line-height: 1.4; }
+      .tab-btn .tab-role.entry { background: var(--ink); color: #FFF9EC; }
+      .tab-btn .tab-role.tool { background: var(--accent2); color: #fff; }
+      .tab-btn[aria-selected="true"] .tab-role.entry { background: var(--ink); color: var(--accent); }
+      .tab-btn[aria-selected="true"] .tab-role.tool { background: var(--ink); color: #fff; }
+
+      /* 流れ表示：知る → 始める → 任せる → 続ける → 特注へ */
+      .flow-wrap { background: var(--surface); border: 1.5px solid var(--line-dark); border-radius: 10px; padding: 20px 20px 18px; margin-bottom: 20px; }
+      .flow-wrap .flow-title { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 16.5px; margin: 0 0 4px; }
+      .flow-wrap .flow-lead { font-size: 13.5px; color: #45483F; margin: 0 0 16px; }
+      .flow-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; list-style: none; margin: 0; padding: 0; }
+      .flow-step { position: relative; border-radius: 8px; padding: 14px 13px 12px; border: 1.5px solid var(--line); background: var(--bg); }
+      .flow-step:not(:last-child)::after { content: "→"; position: absolute; top: 50%; right: -19px; transform: translateY(-50%); font-weight: 800; font-size: 16px; color: var(--ink); z-index: 1; }
+      .flow-step.is-entry { background: var(--accent-soft); border: 2px solid var(--ink); }
+      .flow-step.is-main { background: #fff; border: 2px solid var(--accent2); }
+      .flow-step.is-loop { background: var(--accent2-soft); border: 1.5px solid var(--accent2); }
+      .flow-step .flow-no { font-size: 11px; font-weight: 800; letter-spacing: .05em; color: var(--muted); display: block; }
+      .flow-step.is-entry .flow-no { color: #7A5600; }
+      .flow-step.is-main .flow-no, .flow-step.is-loop .flow-no { color: var(--accent2); }
+      .flow-step strong { display: block; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 14.5px; line-height: 1.45; margin: 5px 0 5px; }
+      .flow-step .flow-desc { display: block; font-size: 12.5px; color: #45483F; line-height: 1.65; }
+      .flow-wrap .flow-note { font-size: 13px; color: #45483F; margin: 14px 0 0; border-top: 1px dotted var(--line); padding-top: 12px; }
+      @media (max-width: 900px) {
+        .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .flow-step:not(:last-child)::after { display: none; }
+      }
+      @media (max-width: 520px) {
+        .flow-steps { grid-template-columns: 1fr; }
+        .flow-step:not(:last-child)::after { display: block; content: "↓"; top: auto; right: auto; left: 50%; bottom: -20px; transform: translateX(-50%); }
+        .flow-steps { gap: 22px; }
+      }
+
+      /* 料金（4つの価格） */
+      .stairs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+      @media (max-width: 860px) { .stairs { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 460px) { .stairs { grid-template-columns: 1fr; } }
+      .step { background: var(--surface); border: 1.5px solid var(--line-dark); border-radius: 8px; padding: 20px; }
+      .step .step-no { font-size: 12px; font-weight: 800; color: var(--muted); }
+      .step .amount { font-family: "M PLUS Rounded 1c", sans-serif; font-size: 29px; font-weight: 800; margin: 4px 0 2px; }
+      .step .amount small { font-size: 14px; font-weight: 700; }
+      .step h3 { font-size: 16.5px; margin: 6px 0 6px; }
+      .step p { font-size: 13.5px; color: #4A4D44; margin: 0; }
+      .step.s1 { border-top: 10px solid #FFE08A; }
+      .step.s2 { border-top: 10px solid var(--accent); }
+      .step.s3 { border-top: 10px solid #E8A33D; }
+      .step.s4 { border-top: 10px solid var(--accent2); }
+      .tariff-note { color: #45483F; font-size: 14.5px; margin-top: 18px; max-width: 640px; }
+      .price-table-wrap { background: var(--surface); border: 1.5px solid var(--line-dark); border-radius: 8px; overflow: hidden; margin-top: 24px; }
+      .price-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+      .price-table col.col-product { width: 32%; }
+      .price-table col.col-price { width: 24%; }
+      .price-table th, .price-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14.5px; vertical-align: top; }
+      .price-table thead th { background: var(--accent-soft); font-family: "M PLUS Rounded 1c", sans-serif; font-size: 15px; border-bottom: 2px solid var(--ink); }
+      .price-table td.price { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .price-table tr:last-child td { border-bottom: none; }
+      .price-table td .asof { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .mini-badge { font-size: 11px; font-weight: 800; border-radius: 3px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
+      .mini-badge.soon { background: var(--accent); }
+      .mini-badge.uc { background: var(--ink); color: var(--accent); }
+      @media (max-width: 640px) {
+        .price-table thead { display: none; }
+        .price-table, .price-table tbody, .price-table tr, .price-table td { display: block; width: 100%; }
+        .price-table tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+        .price-table td { border-bottom: none; padding: 4px 16px; }
+        .price-table td.price { text-align: left; font-size: 17px; }
+      }
+
+      /* ガイドの3段階を比べる漫画（ガイドタブ内） */
+      .tier-manga { margin: 6px 0 20px; }
+      .tier-manga .tier-title { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 16.5px; margin: 0 0 12px; }
+      .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      @media (max-width: 760px) { .tier-grid { grid-template-columns: 1fr; } }
+      .tier-panel { background: var(--surface); border: 2.5px solid var(--ink); border-radius: 6px; padding: 12px 12px 14px; display: flex; flex-direction: column; }
+      .tier-panel .tier-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+      .tier-panel .tier-name { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 16px; }
+      .tier-panel .tier-price { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 14px; background: var(--accent-soft); border: 1.5px solid var(--ink); border-radius: 3px; padding: 2px 9px; white-space: nowrap; }
+      .tier-panel .scene { background: #FFFBEB; border: 1.5px solid var(--line); border-radius: 4px; padding: 8px 6px 2px; text-align: center; }
+      .tier-panel .scene svg { width: 100%; height: auto; display: block; }
+      .tier-panel .cap { font-size: 13.5px; color: #45483F; margin: 10px 0 0; line-height: 1.65; }
+      .tier-note { font-size: 13.5px; color: #45483F; margin: 12px 0 0; }
+
+      /* プラン */
+      .plans { display: grid; gap: 18px; align-items: stretch; }
+      .plans.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .plans.cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+      @media (max-width: 860px) { .plans.cols3, .plans.cols2 { grid-template-columns: 1fr; } }
+      .plan { background: var(--surface); border: 1.5px solid var(--line-dark); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; position: relative; }
+      .plan.reco { border: 2.5px solid var(--ink); background: #FFFEF9; }
+      .plan .reco-tag { position: absolute; top: -13px; left: 24px; background: var(--accent); color: var(--accent-ink); border: 1.5px solid var(--ink); font-size: 12.5px; font-weight: 800; border-radius: 3px; padding: 3px 12px; white-space: nowrap; box-shadow: 0 0 0 4px var(--bg); }
+      .plan h3 { font-size: 19px; margin: 2px 0 2px; }
+      .plan .formal { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+      .plan .amount { font-family: "M PLUS Rounded 1c", sans-serif; font-size: 31px; font-weight: 800; margin: 0 0 12px; }
+      .plan .amount small { font-size: 14px; font-weight: 700; color: var(--muted); }
+      .plan ul { margin: 0; padding: 0; list-style: none; font-size: 14.5px; }
+      .plan ul li { padding: 6px 0 6px 20px; position: relative; border-bottom: 1px dotted var(--line); }
+      .plan ul li:last-child { border-bottom: none; }
+      .plan ul li::before { content: "—"; position: absolute; left: 0; top: 6px; color: var(--accent2); font-weight: 800; }
+      .plan-note { font-size: 14px; color: #45483F; margin-top: 20px; max-width: 680px; }
+      .plan-note b { color: var(--ink); }
+      .cap-note { max-width: 760px; margin: 20px 0 0; background: var(--accent-soft); border: 2px solid var(--ink); border-radius: 6px; padding: 14px 18px; font-size: 14px; }
+
+      /* 購入の流れ：守り方の見出し */
+      .guard-head { margin: 38px 0 18px; max-width: 680px; }
+      .guard-head h3 { font-size: 21px; font-weight: 800; margin: 0 0 8px; line-height: 1.4; }
+      .guard-head p { color: #45483F; margin: 0; font-size: 15px; }
+
+      /* データの扱い */
+      .safety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+      @media (max-width: 860px) { .safety { grid-template-columns: 1fr; } }
+      .safe-card { background: var(--surface); border: 1.5px solid var(--line-dark); border-radius: 8px; padding: 24px; }
+      .safe-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: 50%; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 15px; background: var(--accent-soft); margin-bottom: 10px; }
+      .safe-card h3 { font-size: 17px; margin: 0 0 8px; }
+      .safe-card p { font-size: 14.5px; margin: 0; color: #3D4038; }
+      .limit-box { margin-top: 22px; background: transparent; border: 1.5px dashed #8A7D55; border-radius: 8px; padding: 18px 22px; font-size: 14.5px; max-width: 860px; }
+      .limit-box h3 { margin: 0 0 6px; font-size: 16.5px; }
+      .limit-box p { margin: 0; }
+
+      /* ===== パンフレット導入 ===== */
+      .pamphlet { padding: 18px 0 6px; }
+      .pamphlet .intro-head { max-width: 700px; margin-bottom: 22px; }
+      .pamphlet .intro-head h2 { font-size: clamp(25px, 3.8vw, 33px); font-weight: 800; margin: 0 0 10px; line-height: 1.35; }
+      .pamphlet .intro-head h2 .bar { box-shadow: inset 0 -12px 0 var(--accent); padding: 0 2px; }
+      .pamphlet .intro-head p { color: #45483F; margin: 0; font-size: 15.5px; }
+
+      /* 漫画パネル */
+      .manga { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+      @media (max-width: 900px) { .manga { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 520px) { .manga { grid-template-columns: 1fr; } }
+      .panel { background: var(--surface); border: 2.5px solid var(--ink); border-radius: 6px; padding: 14px 14px 16px; display: flex; flex-direction: column; opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+      .panel.inview { opacity: 1; transform: translateY(0); }
+      .panel:nth-child(2) { transition-delay: .08s; } .panel:nth-child(3) { transition-delay: .16s; } .panel:nth-child(4) { transition-delay: .24s; }
+      .panel .p-no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: var(--ink); color: var(--accent); border-radius: 50%; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 14px; margin-bottom: 10px; }
+      .panel .scene { background: #FFFBEB; border: 1.5px solid var(--line); border-radius: 4px; padding: 8px 6px 2px; text-align: center; }
+      .panel .scene svg { width: 100%; height: auto; display: block; }
+      .bubble { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 9px 11px; font-size: 13.5px; font-weight: 700; line-height: 1.55; margin: 14px 2px 10px; font-family: "M PLUS Rounded 1c", sans-serif; }
+      .bubble::after { content: ""; position: absolute; top: -9px; left: 28px; width: 14px; height: 14px; background: #fff; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); transform: rotate(45deg); }
+      .panel .cap { font-size: 13px; color: #45483F; margin: 0; line-height: 1.65; }
+
+      /* 心当たりチェック */
+      .check-wrap { margin-top: 44px; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 26px; align-items: start; }
+      @media (max-width: 760px) { .check-wrap { grid-template-columns: 1fr; } }
+      .check-wrap h3 { font-size: 22px; margin: 0 0 8px; line-height: 1.4; }
+      .check-wrap .check-lead { font-size: 15px; color: #45483F; margin: 0; }
+      .check-list { list-style: none; margin: 0; padding: 18px 20px; background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 5px 5px 0 rgba(43,43,43,.12); }
+      .check-list li { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-bottom: 1px dotted var(--line); font-size: 15px; font-weight: 500; line-height: 1.6; }
+      .check-list li:last-child { border-bottom: none; }
+      .box-mark { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 3px; border: 2.5px solid var(--ink); border-radius: 4px; background: var(--accent-soft); position: relative; }
+      .box-mark::after { content: ""; position: absolute; left: 5px; top: 1px; width: 7px; height: 12px; border-right: 3px solid var(--accent2); border-bottom: 3px solid var(--accent2); transform: rotate(42deg); }
+
+      /* コンセプト図 */
+      .concept { margin-top: 52px; }
+      .concept h3 { font-size: 22px; margin: 0 0 8px; line-height: 1.4; }
+      .concept .concept-lead { font-size: 15px; color: #45483F; margin: 0 0 18px; max-width: 680px; }
+      .concept-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+      @media (max-width: 900px) { .concept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 520px) { .concept-grid { grid-template-columns: 1fr; } }
+      .concept-item { background: var(--surface); border: 1.5px solid var(--ink); border-radius: 8px; padding: 20px; }
+      .concept-item .c-num { font-size: 12px; font-weight: 800; color: var(--accent2); letter-spacing: .06em; }
+      .concept-item h4 { font-family: "M PLUS Rounded 1c", sans-serif; font-size: 16.5px; margin: 4px 0 6px; line-height: 1.45; }
+      .concept-item p { font-size: 13.5px; color: #45483F; margin: 0; line-height: 1.65; }
+      .concept-item.accent-top { border-top: 8px solid var(--accent); }
+      .concept-item.green-top { border-top: 8px solid var(--accent2); }
+      .data-banner { margin-top: 14px; background: var(--ink); color: #FFF9EC; border-radius: 8px; padding: 14px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+      .data-banner .db-badge { background: var(--accent); color: var(--ink); font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 13px; border-radius: 4px; padding: 4px 10px; white-space: nowrap; }
+      .data-banner p { margin: 0; font-size: 14.5px; }
+      .concept-note { font-size: 15px; margin: 16px 0 0; max-width: 700px; }
+
+      /* Before → After */
+      .ba { margin-top: 52px; }
+      .ba h3 { font-size: 22px; margin: 0 0 6px; line-height: 1.4; }
+      .ba .ba-lead { font-size: 15px; color: #45483F; margin: 0 0 18px; }
+      .ba-row { display: grid; grid-template-columns: 1fr 44px 1fr; gap: 10px; align-items: stretch; margin-bottom: 12px; }
+      @media (max-width: 640px) { .ba-row { grid-template-columns: 1fr; } .ba-arrow { transform: rotate(90deg); justify-self: center; } }
+      .ba-box { border-radius: 8px; padding: 15px 17px; }
+      .ba-box .ba-label { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; margin-bottom: 4px; }
+      .ba-box p { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.6; }
+      .ba-box p small { display: block; font-weight: 400; font-size: 13px; margin-top: 3px; line-height: 1.6; }
+      .ba-before { background: #fff; border: 1.5px dashed #8A7D55; color: #5A574C; }
+      .ba-before .ba-label { color: #8A7D55; }
+      .ba-after { background: var(--accent-soft); border: 2px solid var(--ink); }
+      .ba-after .ba-label { color: var(--accent2); }
+      .ba-arrow { display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: var(--ink); }
+
+      /* デモへの橋渡し */
+      .bridge { margin-top: 30px; background: var(--accent-soft); border: 2px solid var(--ink); border-radius: 8px; padding: 20px 22px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+      .bridge p { margin: 0; font-size: 15.5px; font-weight: 700; max-width: 620px; line-height: 1.7; }
+      .bridge p small { display: block; font-weight: 400; font-size: 13.5px; color: #3D4038; margin-top: 4px; }
+      @media (prefers-reduced-motion: reduce) { .panel { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+      /* 末尾 */
+      .cta { margin: 70px 0 0; background: var(--ink); color: #FFF9EC; border-radius: 14px; padding: 42px 28px 38px; position: relative; overflow: hidden; }
+      .cta::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 11px; background: repeating-linear-gradient(45deg, var(--accent) 0 16px, #2B2B2B 16px 32px); }
+      .cta-flex { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
+      .cta-flex .cta-text { flex: 1 1 420px; min-width: 0; }
+      .cta .chara-inline { width: 168px; }
+      @media (max-width: 640px) { .cta .chara-inline { width: 120px; } }
+      .cta h2 { font-size: clamp(23px, 3.8vw, 30px); margin: 4px 0 12px; font-weight: 800; text-align: left; }
+      .cta p { margin: 0 0 20px; max-width: 600px; font-size: 15.5px; color: #EDE6D2; text-align: left; }
+      .cta .soon-label { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 800; border-radius: 6px; border: 2px solid #FFF9EC; padding: 10px 24px; font-size: 16px; font-family: "M PLUS Rounded 1c", sans-serif; }
+      .cta .small { font-size: 13px; color: #B9B09A; margin-top: 16px; margin-bottom: 0; }
+      .buy-btn { margin-top: 16px; width: 100%; }
+      .cta-buy { display: flex; gap: 12px; flex-wrap: wrap; }
+      .cta-buy .btn-primary { border-color: #fff; box-shadow: 3px 3px 0 rgba(255,255,255,.55); }
+      footer.site { padding: 34px 0 48px; color: var(--muted); font-size: 13.5px; }
+      footer.site .fname { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; color: var(--ink); font-size: 16px; }
+      footer.site p { margin: 3px 0; }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap site-inner">
+        <a class="brand" href="#top">
+          <span class="mark">ま</span>
+          <span class="name">まるっと建設</span>
+          <span class="by">by 2bnetworks</span>
+        </a>
+        <nav class="main" aria-label="ページ内メニュー">
+          <a href="#pamphlet">はじめに</a>
+          <a href="#products">商品</a>
+          <a href="#tariff">料金</a>
+          <a href="#setup">おまかせ初期設定</a>
+          <a href="#support">月額サポート</a>
+          <a href="#buyflow">購入の流れ</a>
+          <a href="#safety">数字の扱い</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="audience">工務店・リフォーム・専門工事・一人親方へ</span>
+            <h1>原価にも、写真にも、<br />安全書類にも。<br /><span class="hl">見落とし</span>に印がついて<br />返ってくる。</h1>
+            <p class="sub-name">小規模建設会社のためのサービス「まるっと建設」</p>
+            <p class="lead">扱うのは3つ。工事ごとの原価の集計、工事写真の台帳づくり、安全書類の確認です。どれも、決めた分け方と比べて、抜けや食い違いのあるところに印をつけて返します。月末締めのあとと、元請へ出す前の、見直しのための道具です。</p>
+            <p class="lead2">道具は、お使いのパソコンの中で動きます。明細も、写真も、書類の中身も、外に出ることはありません。印は「疑い」まで。最後に決めるのは、社長です。</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#products">商品を見る</a>
+              <a class="btn btn-ghost" href="#tariff">料金を見る</a>
+            </div>
+            <p class="note">ガイドと原価表は、ココナラで販売中です。写真台帳と安全書類は、できあがった順に出します。</p>
+          </div>
+
+          <div class="hero-chara">
+            <span class="chara-name-tag">モグまる</span>
+            <svg viewBox="0 0 200 192" role="img" aria-label="黄色いヘルメットをかぶったモグラのキャラクター「モグまる」">
+              <ellipse cx="100" cy="181" rx="58" ry="7" fill="#141414" opacity="0.10"/>
+              <circle cx="29" cy="176" r="8" fill="#262626"/>
+              <circle cx="171" cy="176" r="8" fill="#262626"/>
+              <circle cx="44" cy="180" r="5" fill="#262626"/>
+              <circle cx="156" cy="180" r="5" fill="#262626"/>
+              <ellipse cx="74" cy="176" rx="17" ry="6.5" fill="#262626"/>
+              <ellipse cx="126" cy="176" rx="17" ry="6.5" fill="#262626"/>
+              <path d="M146 104 C164 94 174 80 176 62" stroke="#141414" stroke-width="19" fill="none" stroke-linecap="round"/>
+              <path d="M146 104 C164 94 174 80 176 62" stroke="#3D3D3D" stroke-width="11" fill="none" stroke-linecap="round"/>
+              <path d="M54 110 C38 120 30 134 29 146" stroke="#141414" stroke-width="19" fill="none" stroke-linecap="round"/>
+              <path d="M54 110 C38 120 30 134 29 146" stroke="#3D3D3D" stroke-width="11" fill="none" stroke-linecap="round"/>
+              <path d="M100 52 C134 52 158 80 158 114 C158 148 134 172 100 172 C66 172 42 148 42 114 C42 80 66 52 100 52 Z" fill="#3D3D3D" stroke="#141414" stroke-width="5"/>
+              <ellipse cx="100" cy="153" rx="24" ry="14" fill="#F5EFE0" opacity="0.92"/>
+              <ellipse cx="177" cy="47" rx="14" ry="17" transform="rotate(18 177 47)" fill="#FFF3D6" stroke="#141414" stroke-width="4"/>
+              <path d="M165 37 L161 27 M177 34 L177 23 M189 37 L193 27" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="28" cy="152" rx="12" ry="15" transform="rotate(-14 28 152)" fill="#FFF3D6" stroke="#141414" stroke-width="4"/>
+              <path d="M19 163 L15 172 M28 165 L28 175 M37 163 L41 172" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="100" cy="121" rx="27" ry="18" fill="#8C8C8C"/>
+              <path d="M75 117 L63 112 M75 125 L64 126" stroke="#141414" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+              <path d="M125 117 L137 112 M125 125 L136 126" stroke="#141414" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+              <ellipse cx="76" cy="101" rx="3.4" ry="4.4" fill="#FFFFFF"/>
+              <ellipse cx="124" cy="101" rx="3.4" ry="4.4" fill="#FFFFFF"/>
+              <ellipse cx="100" cy="113" rx="11.5" ry="8.5" fill="#F2A49C" stroke="#141414" stroke-width="3"/>
+              <circle cx="96.2" cy="113.5" r="1.3" fill="#D97B6E"/>
+              <circle cx="103.8" cy="113.5" r="1.3" fill="#D97B6E"/>
+              <path d="M89 130 Q100 142 111 130 Q100 136 89 130 Z" fill="#141414"/>
+              <path d="M47 93 C48 106 50 116 54 123" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M153 93 C152 106 150 116 146 123" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <rect x="91" y="21" width="18" height="20" rx="8" fill="#FFB800" stroke="#141414" stroke-width="4"/>
+              <path d="M45 90 C45 52 69 31 100 31 C131 31 155 52 155 90 Z" fill="#FFB800" stroke="#141414" stroke-width="4.5"/>
+              <rect x="34" y="82" width="132" height="15" rx="7.5" fill="#FFB800" stroke="#141414" stroke-width="4.5"/>
+              <path d="M63 63 C69 47 81 38 93 35" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.45"/>
+            </svg>
+            <div class="chara-strip"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="pc-promise">
+          <span class="pp-badge">まるっと建設の約束</span>
+          <p><b>すべての道具は、お客様のパソコンの中だけで動きます。</b>明細・写真・書類の中身が、外に送られることはありません。おまかせ初期設定や月額サポートでも、実際の明細や金額は預かりません。会社の数字は、会社の外に出さない。それが、このサービスの作り方です。</p>
+        </div>
+      </div>
+
+      <!-- パンフレット導入：課題 → 心当たり → コンセプト → Before/After → デモ -->
+      <section class="pamphlet" id="pamphlet" aria-label="はじめに">
+        <div class="wrap">
+          <div class="intro-head">
+            <h2>まず、<span class="bar">月末の事務所</span>の話から</h2>
+            <p>商品の話の前に、いつもの月末を思い出してみてください。だいたい、こんな感じではないでしょうか。</p>
+          </div>
+
+          <div class="manga" id="mangaPanels">
+            <article class="panel">
+              <span class="p-no">1</span>
+              <div class="scene" aria-hidden="true">
+                <svg viewBox="0 0 200 110" role="img" aria-label="書類の山とモグラ">
+                  <path d="M10 105 Q53 87 96 105 Z" fill="#141414"/>
+                  <path d="M53 31 C72 31 87 47 87 66 C87 85 72 100 53 100 C34 100 19 85 19 66 C19 47 34 31 53 31 Z" fill="#3D3D3D" stroke="#141414" stroke-width="3.5"/>
+                  <ellipse cx="53" cy="79" rx="15" ry="10" fill="#8C8C8C"/>
+                  <ellipse cx="40" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/><ellipse cx="66" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/>
+                  <ellipse cx="53" cy="73" rx="6.5" ry="4.8" fill="#F2A49C" stroke="#141414" stroke-width="2"/>
+                  <circle cx="53" cy="86" r="2.8" fill="none" stroke="#141414" stroke-width="2.2"/>
+                  <path d="M25 61 C26 71 28 78 31 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path d="M81 61 C80 71 78 78 75 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <rect x="47" y="17" width="12" height="13" rx="5" fill="#FFB800" stroke="#141414" stroke-width="2.6"/>
+                  <path d="M21 57 C21 36 35 24 53 24 C71 24 85 36 85 57 Z" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                  <rect x="13" y="50" width="80" height="10" rx="5" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                  <path d="M33 40 C37 32 43 28 49 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+                  <path d="M96 26 q7 10 0 15 q-7 -5 0 -15" fill="#fff" stroke="#141414" stroke-width="2.2"/>
+                  <rect x="104" y="66" width="84" height="7" fill="#141414"/><rect x="112" y="34" width="52" height="32" fill="#fff" stroke="#141414" stroke-width="2.5" transform="rotate(-4 138 50)"/><rect x="120" y="22" width="52" height="32" fill="#FFECB3" stroke="#141414" stroke-width="2.5" transform="rotate(3 146 38)"/><path d="M128 32 H160 M128 40 H154" stroke="#141414" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <p class="bubble">今月も、どんぶり勘定だったな…</p>
+              <p class="cap">領収書はレシートの束と段ボールの中。どの工事にいくら使ったかは、頭の中だけにあります。</p>
+            </article>
+
+            <article class="panel">
+              <span class="p-no">2</span>
+              <div class="scene" aria-hidden="true">
+                <svg viewBox="0 0 200 110" role="img" aria-label="工事ごとの儲けが分からない様子">
+                  <path d="M10 105 Q53 87 96 105 Z" fill="#141414"/>
+                  <path d="M53 31 C72 31 87 47 87 66 C87 85 72 100 53 100 C34 100 19 85 19 66 C19 47 34 31 53 31 Z" fill="#3D3D3D" stroke="#141414" stroke-width="3.5"/>
+                  <ellipse cx="53" cy="79" rx="15" ry="10" fill="#8C8C8C"/>
+                  <ellipse cx="40" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/><ellipse cx="66" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/>
+                  <ellipse cx="53" cy="73" rx="6.5" ry="4.8" fill="#F2A49C" stroke="#141414" stroke-width="2"/>
+                  <path d="M43 86 q5 -4.5 10 0 q5 4.5 10 0" stroke="#141414" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path d="M25 61 C26 71 28 78 31 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path d="M81 61 C80 71 78 78 75 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <rect x="47" y="17" width="12" height="13" rx="5" fill="#FFB800" stroke="#141414" stroke-width="2.6"/>
+                  <path d="M21 57 C21 36 35 24 53 24 C71 24 85 36 85 57 Z" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                  <rect x="13" y="50" width="80" height="10" rx="5" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                  <path d="M33 40 C37 32 43 28 49 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+                  <text x="94" y="34" font-size="24" font-weight="800" fill="#141414">？</text><text x="120" y="24" font-size="17" font-weight="800" fill="#141414">？</text>
+                  <rect x="102" y="54" width="15" height="32" fill="#FFB800" stroke="#141414" stroke-width="2"/><rect x="124" y="68" width="15" height="18" fill="#fff" stroke="#141414" stroke-width="2"/><rect x="146" y="46" width="15" height="40" fill="#141414" stroke="#141414" stroke-width="2"/><path d="M98 90 H168" stroke="#141414" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <p class="bubble">儲かってる工事と赤字の工事、混ざってないか…？</p>
+              <p class="cap">全部終わって、通帳を見てからでないと分からない。途中で気づければ、まだ直せたのに、という工事もあります。</p>
+            </article>
+
+            <article class="panel">
+              <span class="p-no">3</span>
+              <div class="scene" aria-hidden="true">
+                <svg viewBox="0 0 200 110" role="img" aria-label="請求書を見返すモグラ">
+                  <path d="M10 105 Q53 87 96 105 Z" fill="#141414"/>
+                  <path d="M53 31 C72 31 87 47 87 66 C87 85 72 100 53 100 C34 100 19 85 19 66 C19 47 34 31 53 31 Z" fill="#3D3D3D" stroke="#141414" stroke-width="3.5"/>
+                  <ellipse cx="53" cy="79" rx="15" ry="10" fill="#8C8C8C"/>
+                  <ellipse cx="40" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/><ellipse cx="66" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/>
+                  <ellipse cx="53" cy="73" rx="6.5" ry="4.8" fill="#F2A49C" stroke="#141414" stroke-width="2"/>
+                  <path d="M45 87 H61" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M25 61 C26 71 28 78 31 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path d="M81 61 C80 71 78 78 75 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <rect x="47" y="17" width="12" height="13" rx="5" fill="#FFB800" stroke="#141414" stroke-width="2.6"/>
+                  <path d="M21 57 C21 36 35 24 53 24 C71 24 85 36 85 57 Z" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                  <rect x="13" y="50" width="80" height="10" rx="5" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                  <path d="M33 40 C37 32 43 28 49 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+                  <path d="M84 76 Q98 84 108 80" stroke="#141414" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <rect x="104" y="20" width="62" height="54" fill="#fff" stroke="#141414" stroke-width="2.5"/><path d="M114 32 H156 M114 42 H156 M114 52 H138" stroke="#141414" stroke-width="2.5"/><circle cx="150" cy="62" r="11" fill="#FFECB3" stroke="#141414" stroke-width="2.5"/><path d="M150 56 V63 M150 67 V68" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M104 90 H170" stroke="#141414" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <p class="bubble">あの材料費、請求に入れたっけ…？</p>
+              <p class="cap">立て替えた材料費や外注費。入れたかどうか思い出せないまま、請求書を出してしまうことがあります。</p>
+            </article>
+
+            <article class="panel">
+              <span class="p-no">4</span>
+              <div class="scene" aria-hidden="true">
+                <svg viewBox="0 0 200 110" role="img" aria-label="夜に安全書類を作る様子">
+                  <circle cx="18" cy="16" r="9" fill="#FFB800" stroke="#141414" stroke-width="2.5"/><path d="M172 12 L175 21 L184 21 L177 27 L180 36 L172 31 L164 36 L167 27 L160 21 L169 21 Z" fill="#FFB800" stroke="#141414" stroke-width="1.8"/>
+                  <path d="M12 105 Q55 87 98 105 Z" fill="#141414"/>
+                  <path d="M55 31 C74 31 89 47 89 66 C89 85 74 100 55 100 C36 100 21 85 21 66 C21 47 36 31 55 31 Z" fill="#3D3D3D" stroke="#141414" stroke-width="3.5"/>
+                  <ellipse cx="55" cy="79" rx="15" ry="10" fill="#8C8C8C"/>
+                  <path d="M38 63 Q42.5 69 47 63" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M63 63 Q67.5 69 72 63" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="55" cy="73" rx="6.5" ry="4.8" fill="#F2A49C" stroke="#141414" stroke-width="2"/>
+                  <path d="M47 87 q4 -3.5 8 0 q4 3.5 8 0" stroke="#141414" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path d="M10 36 q6 9 0 14 q-6 -5 0 -14" fill="#fff" stroke="#141414" stroke-width="2"/>
+                  <path d="M27 61 C28 71 30 78 33 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path d="M83 61 C82 71 80 78 77 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <rect x="49" y="17" width="12" height="13" rx="5" fill="#FFB800" stroke="#141414" stroke-width="2.6"/>
+                  <path d="M23 57 C23 36 37 24 55 24 C73 24 87 36 87 57 Z" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                  <rect x="15" y="50" width="80" height="10" rx="5" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                  <path d="M35 40 C39 32 45 28 51 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+                  <rect x="102" y="34" width="62" height="46" fill="#fff" stroke="#141414" stroke-width="2.5"/><path d="M112 46 H154 M112 56 H154 M112 66 H140" stroke="#141414" stroke-width="2.5"/><rect x="102" y="84" width="70" height="6" fill="#141414"/>
+                </svg>
+              </div>
+              <p class="bubble">明日提出なのに、名簿がまだ終わってない…</p>
+              <p class="cap">元請に出す安全書類は、提出の前夜に慌てて作る。空欄や期限切れに気づくのも、そのときです。</p>
+            </article>
+          </div>
+
+          <div class="check-wrap">
+            <div>
+              <h3 class="rounded">心当たり、ありませんか</h3>
+              <p class="check-lead">右の4つ、1つでも当てはまったら、この先の話が役に立つかもしれません。全部当てはまる、という会社も珍しくありません。</p>
+            </div>
+            <ul class="check-list">
+              <li><span class="box-mark" aria-hidden="true"></span><span>工事ごとの儲けが、月末まで分からない</span></li>
+              <li><span class="box-mark" aria-hidden="true"></span><span>請求し忘れた材料費や外注費が、ある気がする</span></li>
+              <li><span class="box-mark" aria-hidden="true"></span><span>安全書類は、いつも提出の直前に作っている</span></li>
+              <li><span class="box-mark" aria-hidden="true"></span><span>税理士に出す数字をまとめるのに、丸一日かかっている</span></li>
+            </ul>
+          </div>
+
+          <div class="concept">
+            <h3 class="rounded">まるっと建設って、結局なに？</h3>
+            <p class="concept-lead">ひと言でいうと、上の「月末あるある」を減らすための、読み物と、道具と、設定と、相談先です。ガイドで全体を知って、実際に手間を減らすのは原価表などの道具のほうです。全部使う必要はなく、要るところだけ買えます。仕組みは単純で、決めた言葉と分け方で仕分けして、数字を比べて、違うところに印をつける。それだけです。</p>
+            <div class="concept-grid">
+              <div class="concept-item accent-top">
+                <span class="c-num">その1 ― 読み物</span>
+                <h4>まず知るためのガイド</h4>
+                <p>AI導入まるわかりガイド。紙と手作業のままになっている仕事に気づいて、全体像と進め方をつかむための読み物です。必要なところだけ読んで、自社の進め方を決める材料にしてください。</p>
+              </div>
+              <div class="concept-item green-top">
+                <span class="c-num">その2 ― おすすめ</span>
+                <h4>パソコンの中で動く道具</h4>
+                <p>まるっと原価表、まるっと安全書類、まるっと写真台帳。ここが実際に楽になるところです。決めた言葉と分け方で仕分けして、明細や書類を入れると、抜けや印がついて返ってきます。</p>
+              </div>
+              <div class="concept-item accent-top">
+                <span class="c-num">その3 ― 設定</span>
+                <h4>初期設定のおまかせ</h4>
+                <p>御社の科目や工事の分け方を聞いて、道具を使える形にして渡します。「買ったけど、設定で止まった」をなくすためのものです。</p>
+              </div>
+              <div class="concept-item green-top">
+                <span class="c-num">その4 ― 相談</span>
+                <h4>困ったときの月額サポート</h4>
+                <p>分け方が変わった、この明細はどっちの工事に入れる。そういう細かい行き詰まりを、月額で聞ける契約です。</p>
+              </div>
+            </div>
+            <div class="data-banner">
+              <span class="db-badge">いちばん大事なこと</span>
+              <p>会社の数字は外に出ません。道具はお客様のパソコンの中だけで動きます。初期設定や月額サポートでも、明細や実際の数字は預かりません。扱うのは、設定と進め方だけです。</p>
+            </div>
+            <p class="concept-note">会計ソフトを毎日触ってください、という話ではありません。月末に明細を入れて、印のついたところだけ見返す。そのやり方に合わせた道具です。</p>
+          </div>
+
+          <div class="ba">
+            <h3 class="rounded">使うと、月末はどう変わるか</h3>
+            <p class="ba-lead">劇的に変わる、とは言いません。変わるのは、この3か所です。</p>
+
+            <div class="ba-row">
+              <div class="ba-box ba-before"><div class="ba-label">いままで</div><p>工事の儲けは、月末まで分からない<small>終わってから「思ったより残らなかった」に気づく。</small></p></div>
+              <div class="ba-arrow" aria-hidden="true">→</div>
+              <div class="ba-box ba-after"><div class="ba-label">使ったあと</div><p>月末締めのあと、10分で見返せる<small>工事ごとに原価と請求額が並ぶので、見る場所が決まります。</small></p></div>
+            </div>
+            <div class="ba-row">
+              <div class="ba-box ba-before"><div class="ba-label">いままで</div><p>請求漏れは、気づかないまま終わる<small>材料費を入れ忘れても、誰も教えてくれません。</small></p></div>
+              <div class="ba-arrow" aria-hidden="true">→</div>
+              <div class="ba-box ba-after"><div class="ba-label">使ったあと</div><p>請求額が入っていない工事に、印がつく<small>印は「請求漏れの疑い」です。出すかどうかは社長が決めます。</small></p></div>
+            </div>
+            <div class="ba-row">
+              <div class="ba-box ba-before"><div class="ba-label">いままで</div><p>安全書類は、提出の前夜に慌てて作る<small>空欄や期限切れも、前夜に見つかります。</small></p></div>
+              <div class="ba-arrow" aria-hidden="true">→</div>
+              <div class="ba-box ba-after"><div class="ba-label">使ったあと</div><p>提出の前に、抜けと期限切れを見ておける<small>作業員名簿などの空欄・期限切れ・食い違いを先に見る道具です。</small></p></div>
+            </div>
+          </div>
+
+          <div class="bridge">
+            <div class="chara-inline" aria-hidden="true">
+              <svg viewBox="0 0 200 192" role="img" aria-label="見本へ案内するモグラのキャラクター">
+                <ellipse cx="100" cy="181" rx="58" ry="7" fill="#141414" opacity="0.10"/>
+                <circle cx="29" cy="176" r="8" fill="#262626"/>
+                <circle cx="171" cy="176" r="8" fill="#262626"/>
+                <circle cx="44" cy="180" r="5" fill="#262626"/>
+                <circle cx="156" cy="180" r="5" fill="#262626"/>
+                <ellipse cx="74" cy="176" rx="17" ry="6.5" fill="#262626"/>
+                <ellipse cx="126" cy="176" rx="17" ry="6.5" fill="#262626"/>
+                <path d="M146 104 C164 94 174 80 176 62" stroke="#141414" stroke-width="19" fill="none" stroke-linecap="round"/>
+                <path d="M146 104 C164 94 174 80 176 62" stroke="#3D3D3D" stroke-width="11" fill="none" stroke-linecap="round"/>
+                <path d="M54 110 C38 120 30 134 29 146" stroke="#141414" stroke-width="19" fill="none" stroke-linecap="round"/>
+                <path d="M54 110 C38 120 30 134 29 146" stroke="#3D3D3D" stroke-width="11" fill="none" stroke-linecap="round"/>
+                <path d="M100 52 C134 52 158 80 158 114 C158 148 134 172 100 172 C66 172 42 148 42 114 C42 80 66 52 100 52 Z" fill="#3D3D3D" stroke="#141414" stroke-width="5"/>
+                <ellipse cx="100" cy="153" rx="24" ry="14" fill="#F5EFE0" opacity="0.92"/>
+                <ellipse cx="177" cy="47" rx="14" ry="17" transform="rotate(18 177 47)" fill="#FFF3D6" stroke="#141414" stroke-width="4"/>
+                <path d="M165 37 L161 27 M177 34 L177 23 M189 37 L193 27" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <ellipse cx="28" cy="152" rx="12" ry="15" transform="rotate(-14 28 152)" fill="#FFF3D6" stroke="#141414" stroke-width="4"/>
+                <path d="M19 163 L15 172 M28 165 L28 175 M37 163 L41 172" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <ellipse cx="100" cy="121" rx="27" ry="18" fill="#8C8C8C"/>
+                <path d="M75 117 L63 112 M75 125 L64 126" stroke="#141414" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                <path d="M125 117 L137 112 M125 125 L136 126" stroke="#141414" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                <ellipse cx="76" cy="101" rx="3.4" ry="4.4" fill="#FFFFFF"/>
+                <ellipse cx="124" cy="101" rx="3.4" ry="4.4" fill="#FFFFFF"/>
+                <ellipse cx="100" cy="113" rx="11.5" ry="8.5" fill="#F2A49C" stroke="#141414" stroke-width="3"/>
+                <circle cx="96.2" cy="113.5" r="1.3" fill="#D97B6E"/>
+                <circle cx="103.8" cy="113.5" r="1.3" fill="#D97B6E"/>
+                <path d="M89 130 Q100 142 111 130 Q100 136 89 130 Z" fill="#141414"/>
+                <path d="M47 93 C48 106 50 116 54 123" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <path d="M153 93 C152 106 150 116 146 123" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <rect x="91" y="21" width="18" height="20" rx="8" fill="#FFB800" stroke="#141414" stroke-width="4"/>
+                <path d="M45 90 C45 52 69 31 100 31 C131 31 155 52 155 90 Z" fill="#FFB800" stroke="#141414" stroke-width="4.5"/>
+                <rect x="34" y="82" width="132" height="15" rx="7.5" fill="#FFB800" stroke="#141414" stroke-width="4.5"/>
+                <path d="M63 63 C69 47 81 38 93 35" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.45"/>
+              </svg>
+            </div>
+            <p>どれどれ、印ってどうつくのか見てみよう ― という方へ<small>言葉で読むより、1回押してみた方が早いと思います。下の「まるっと原価表」の中で、見本に実際に印をつけられます。</small></p>
+            <a class="btn btn-primary" href="#products" id="bridgeDemoBtn">原価表の見本を開く ↓</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="products">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>知ることから、<span class="bar">楽になるまで</span></h2>
+            <p>「うちも、紙と手作業のままで止まっているかも」――そう思ったら、まずはガイドで、AIで何ができるかを知ることから。実際に月末の手間を減らすのは、その先の原価表・写真台帳・安全書類です。おすすめは、この3つです。</p>
+            <p>全部そろえる必要はありません。ガイドからでも、原価表などからでも、困っているところから1つで構いません。進めなくても、買ったものはそのまま使えます。</p>
+          </div>
+
+          <div class="flow-wrap" aria-label="進み方の流れ">
+            <p class="flow-title">進み方は、こうです</p>
+            <p class="flow-lead">知って、始めて、任せて、続ける。最後にもっと知りたくなったら、またガイドに戻ります。</p>
+            <ol class="flow-steps">
+              <li class="flow-step is-entry">
+                <span class="flow-no">1 ― 知る・読み物</span>
+                <strong>ガイドで全体を知る</strong>
+                <span class="flow-desc">AIで何ができるか、どの仕事から楽にできるか。まず全体をつかみます。</span>
+              </li>
+              <li class="flow-step is-main">
+                <span class="flow-no">2 ― 始める・おすすめ</span>
+                <strong>おすすめから始める</strong>
+                <span class="flow-desc">原価表・写真台帳・安全書類。決まった書類仕事は、こちらに任せます。</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-no">3 ― 任せる</span>
+                <strong>おまかせ初期設定</strong>
+                <span class="flow-desc">科目や分け方の設定は、こちらでやります。買って止まるのを防ぎます。</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-no">4 ― 続ける</span>
+                <strong>月額サポートで続ける</strong>
+                <span class="flow-desc">分け方が変わった、迷った。細かい行き詰まりを月額で聞けます。</span>
+              </li>
+              <li class="flow-step is-loop">
+                <span class="flow-no">5 ― もっと知る</span>
+                <strong>ガイドの特注へ</strong>
+                <span class="flow-desc">使い慣れたあと「AIならどうなる？」と思ったら、テーマを決めて特注で調べます。</span>
+              </li>
+            </ol>
+            <p class="flow-note">順番どおりでなくても構いません。たとえば原価表から始めて、あとからガイドを読む会社もあります。ガイドは知るため、原価表などは日々の手間を楽にするため。目的に合わせて選んでください。</p>
+          </div>
+
+          <div class="tab-list" role="tablist" aria-label="商品を選ぶ">
+            <button class="tab-btn" type="button" role="tab" id="tab-guide" data-tab="guide" aria-selected="true" aria-controls="panel-guide"><span class="tab-role entry">読み物</span><span class="tab-name">AI導入まるわかりガイド</span></button>
+            <button class="tab-btn" type="button" role="tab" id="tab-genka" data-tab="genka" aria-selected="false" aria-controls="panel-genka"><span class="tab-role tool">おすすめ</span><span class="tab-name">まるっと原価表</span></button>
+            <button class="tab-btn" type="button" role="tab" id="tab-photo" data-tab="photo" aria-selected="false" aria-controls="panel-photo"><span class="tab-role tool">おすすめ</span><span class="tab-name">まるっと写真台帳</span><span class="tab-uc">工事中</span></button>
+            <button class="tab-btn" type="button" role="tab" id="tab-anzen" data-tab="anzen" aria-selected="false" aria-controls="panel-anzen"><span class="tab-role tool">おすすめ</span><span class="tab-name">まるっと安全書類</span></button>
+          </div>
+          <div class="tab-panels">
+            <article class="product tab-panel" id="panel-guide" data-panel="guide" role="tabpanel" aria-labelledby="tab-guide">
+              <div class="p-head">
+                <span class="label-box">読む</span>
+                <span class="badge soon">販売中</span>
+              </div>
+              <p class="kind">読み物 ― まず知るための一冊</p>
+              <h3>AI導入まるわかりガイド</h3>
+              <p class="desc">AIの全体像を知るための読み物です。生成AIを、従業員が少ない建設会社でどこまで使えるか。使える場面と、使わない方がいい場面を分けて、自分でAIを使ってみる道を順に案内します。使うときの料金など、金額も本文に入れています。まず全体を知って、自社に合う進め方を決めるための一冊です。</p>
+              <ul class="points">
+                <li>本文＋説明用の画面の構成＋出典の一覧</li>
+                <li>付録：社内の決めごとのひな形、効果を確かめる表、仕事別の聞き方の見本など</li>
+                <li>読んで「自分でやるのは手間だ」と思ったら、その先の道もあります。決まった書類仕事は、まるっと原価表・写真台帳・安全書類に任せる。設定で止まりそうなら、おまかせ初期設定に進む。ガイドは、そのための一冊です</li>
+                <li>セミ特注は、足す章のテーマを聞いて、御社向けの章を1本書きます</li>
+                <li>特注は、調べてほしいテーマを聞いて、ゼロから調べて書きます。聞くのはテーマだけです。会社のやり方を診断したり、導入の順番を勧めたりはしません</li>
+              </ul>
+              <div class="tier-manga">
+                <p class="tier-title">完成品・セミ特注・特注の違いは、これだけです</p>
+                <div class="tier-grid">
+                  <div class="tier-panel">
+                    <div class="tier-head"><span class="tier-name">完成品</span><span class="tier-price">¥9,500</span></div>
+                    <div class="scene" aria-hidden="true">
+                      <svg viewBox="0 0 200 110" role="img" aria-label="出来上がった本をそのまま渡すモグラ">
+                        <path d="M10 105 Q53 87 96 105 Z" fill="#141414"/>
+                        <path d="M53 31 C72 31 87 47 87 66 C87 85 72 100 53 100 C34 100 19 85 19 66 C19 47 34 31 53 31 Z" fill="#3D3D3D" stroke="#141414" stroke-width="3.5"/>
+                        <ellipse cx="53" cy="79" rx="15" ry="10" fill="#8C8C8C"/>
+                        <ellipse cx="40" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/><ellipse cx="66" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/>
+                        <ellipse cx="53" cy="73" rx="6.5" ry="4.8" fill="#F2A49C" stroke="#141414" stroke-width="2"/>
+                        <path d="M46 86 Q53 92 60 86" stroke="#141414" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <path d="M25 61 C26 71 28 78 31 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <path d="M81 61 C80 71 78 78 75 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <rect x="47" y="17" width="12" height="13" rx="5" fill="#FFB800" stroke="#141414" stroke-width="2.6"/>
+                        <path d="M21 57 C21 36 35 24 53 24 C71 24 85 36 85 57 Z" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                        <rect x="13" y="50" width="80" height="10" rx="5" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                        <path d="M33 40 C37 32 43 28 49 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+                        <path d="M84 78 Q100 86 114 82" stroke="#141414" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <rect x="112" y="22" width="54" height="64" rx="3" fill="#FFB800" stroke="#141414" stroke-width="2.5"/>
+                        <rect x="112" y="22" width="10" height="64" fill="#141414" opacity="0.18"/>
+                        <path d="M130 38 H156 M130 47 H156" stroke="#141414" stroke-width="2.5"/>
+                        <circle cx="143" cy="68" r="10" fill="#fff" stroke="#141414" stroke-width="2.5"/>
+                        <path d="M137.5 68 L141.5 72 L149 63.5" stroke="#141414" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <p class="bubble">はい、どうぞ。そのまま読めます</p>
+                    <p class="cap">できあがっている本を、そのままお渡しします。全社共通の内容で、買った日から読めます。</p>
+                  </div>
+                  <div class="tier-panel">
+                    <div class="tier-head"><span class="tier-name">セミ特注</span><span class="tier-price">¥19,000</span></div>
+                    <div class="scene" aria-hidden="true">
+                      <svg viewBox="0 0 200 110" role="img" aria-label="テーマをもらって章を1本書き足すモグラ">
+                        <path d="M10 105 Q53 87 96 105 Z" fill="#141414"/>
+                        <path d="M53 31 C72 31 87 47 87 66 C87 85 72 100 53 100 C34 100 19 85 19 66 C19 47 34 31 53 31 Z" fill="#3D3D3D" stroke="#141414" stroke-width="3.5"/>
+                        <ellipse cx="53" cy="79" rx="15" ry="10" fill="#8C8C8C"/>
+                        <ellipse cx="40" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/><ellipse cx="66" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/>
+                        <ellipse cx="53" cy="73" rx="6.5" ry="4.8" fill="#F2A49C" stroke="#141414" stroke-width="2"/>
+                        <path d="M46 87 H60" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M25 61 C26 71 28 78 31 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <path d="M81 61 C80 71 78 78 75 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <rect x="47" y="17" width="12" height="13" rx="5" fill="#FFB800" stroke="#141414" stroke-width="2.6"/>
+                        <path d="M21 57 C21 36 35 24 53 24 C71 24 85 36 85 57 Z" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                        <rect x="13" y="50" width="80" height="10" rx="5" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                        <path d="M33 40 C37 32 43 28 49 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+                        <path d="M100 34 L100 82 M100 34 C112 27 126 27 136 30 L136 78 C126 75 112 75 100 82 C88 75 74 75 64 78 L64 30 C74 27 88 27 100 34 Z" fill="#fff" stroke="#141414" stroke-width="2.5" transform="translate(38 6)"/>
+                        <path d="M110 44 H130 M110 53 H130 M146 44 H166 M146 53 H166" stroke="#141414" stroke-width="2.2"/>
+                        <path d="M146 64 H160" stroke="#D99A00" stroke-width="2.6"/>
+                        <path d="M150 84 L172 50 L180 55 L160 90 L147 93 Z" fill="#FFB800" stroke="#141414" stroke-width="2.2" transform="translate(6 -8)"/>
+                      </svg>
+                    </div>
+                    <p class="bubble">そのテーマ、章を1本書き足します</p>
+                    <p class="cap">完成品に、テーマを1つもらって、御社向けの章を1本書き足します。足すのは、その1章だけです。</p>
+                  </div>
+                  <div class="tier-panel">
+                    <div class="tier-head"><span class="tier-name">特注</span><span class="tier-price">¥38,500〜</span></div>
+                    <div class="scene" aria-hidden="true">
+                      <svg viewBox="0 0 200 110" role="img" aria-label="資料を調べて1冊まるごと書くモグラ">
+                        <path d="M10 105 Q53 87 96 105 Z" fill="#141414"/>
+                        <path d="M53 31 C72 31 87 47 87 66 C87 85 72 100 53 100 C34 100 19 85 19 66 C19 47 34 31 53 31 Z" fill="#3D3D3D" stroke="#141414" stroke-width="3.5"/>
+                        <ellipse cx="53" cy="79" rx="15" ry="10" fill="#8C8C8C"/>
+                        <ellipse cx="40" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/><ellipse cx="66" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/>
+                        <ellipse cx="53" cy="73" rx="6.5" ry="4.8" fill="#F2A49C" stroke="#141414" stroke-width="2"/>
+                        <circle cx="53" cy="86" r="2.8" fill="none" stroke="#141414" stroke-width="2.2"/>
+                        <path d="M25 61 C26 71 28 78 31 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <path d="M81 61 C80 71 78 78 75 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <rect x="47" y="17" width="12" height="13" rx="5" fill="#FFB800" stroke="#141414" stroke-width="2.6"/>
+                        <path d="M21 57 C21 36 35 24 53 24 C71 24 85 36 85 57 Z" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                        <rect x="13" y="50" width="80" height="10" rx="5" fill="#FFB800" stroke="#141414" stroke-width="3"/>
+                        <path d="M33 40 C37 32 43 28 49 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+                        <rect x="102" y="18" width="46" height="34" fill="#fff" stroke="#141414" stroke-width="2.2" transform="rotate(-5 125 35)"/>
+                        <path d="M110 30 H140 M110 38 H136" stroke="#141414" stroke-width="2.2"/>
+                        <rect x="140" y="14" width="46" height="34" fill="#FFECB3" stroke="#141414" stroke-width="2.2" transform="rotate(4 163 31)"/>
+                        <path d="M148 26 H178 M148 34 H174" stroke="#141414" stroke-width="2.2"/>
+                        <circle cx="128" cy="66" r="15" fill="#fff" fill-opacity="0.55" stroke="#141414" stroke-width="3"/>
+                        <path d="M139 77 L154 92" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+                        <rect x="104" y="88" width="76" height="10" rx="2" fill="#FFB800" stroke="#141414" stroke-width="2.2"/>
+                        <rect x="110" y="79" width="64" height="9" rx="2" fill="#fff" stroke="#141414" stroke-width="2.2"/>
+                      </svg>
+                    </div>
+                    <p class="bubble">テーマをもらったら、調べて1冊書きます</p>
+                    <p class="cap">テーマをもらって、資料を調べて、1冊まるごと書き直します。完成品にはないテーマのときに選ぶ形です。</p>
+                  </div>
+                </div>
+                <p class="tier-note">どの形でも、やることは「テーマをもらって、調べて、書く」ことだけです。会社の診断や、導入の順番の提案は入っていません。</p>
+              </div>
+              <div class="price-box">
+                <div class="row"><span>完成品</span><b>¥9,500</b></div>
+                <div class="row"><span>セミ特注（テーマを聞いて、御社向けの章を1本追加）</span><b>¥19,000</b></div>
+                <div class="row"><span>特注（テーマを聞いて、ゼロから調べて書きます）</span><b>¥38,500〜</b></div>
+                <p class="planned">※ ガイドに出てくる料金は、2026年12月時点のものです。</p>
+              </div>
+              <a class="btn btn-primary buy-btn" href="https://coconala.com/services/4543092" target="_blank" rel="noopener">ココナラで購入する</a>
+            </article>
+
+            <article class="product tab-panel" id="panel-genka" data-panel="genka" role="tabpanel" aria-labelledby="tab-genka" hidden>
+              <div class="p-head">
+                <span class="label-box green">集計</span>
+                <span class="badge soon">販売中</span>
+              </div>
+              <p class="kind">おすすめ ― 実際に楽になるもの</p>
+              <h3>まるっと原価表</h3>
+              <p class="desc">銀行・カードの明細CSVを入れる。工事別に原価が並ぶ。請求漏れの疑いと赤字工事に印がつく。それだけの道具です。月末締めの確認を、1件ずつ明細と突き合わせる作業から減らすために作りました。</p>
+              <ul class="points">
+                <li>明細CSVを入れると、摘要の言葉など、決めた分け方で仕分けして、工事別に集計</li>
+                <li>「請求漏れの疑い」「赤字工事」に印がつく</li>
+                <li>集計の出し方は、国の標準的な表示に合わせています</li>
+                <li>パソコンのブラウザだけで動きます。明細が外に出ることはありません。ネットにつながなくても使えます</li>
+              </ul>
+              <div class="demo-card" id="demoCard">
+                <h3 class="rounded">まるっと原価表 ― 画面の見本</h3>
+                <p class="cap">明細CSVを入れると、工事別の集計に印がついて返ってきます。下のボタンで試せます。</p>
+                <div class="demo-flow">
+                  <span class="chip">銀行・カード明細（CSV）</span>
+                  <span class="arrow">→</span>
+                  <span class="chip green">工事別に分けて集計</span>
+                </div>
+                <table class="demo" aria-label="原価表の見本表示">
+                  <thead>
+                    <tr><th>工事名</th><th class="num">原価</th><th class="num">請求額</th><th>確認</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-suspect">
+                      <td>A邸 外壁塗装</td><td class="num">¥486,000</td><td class="num">―</td>
+                      <td><span class="flag suspect">請求漏れの疑い</span></td>
+                    </tr>
+                    <tr class="row-loss">
+                      <td>B店舗 内装工事</td><td class="num">¥1,240,000</td><td class="num">¥1,100,000</td>
+                      <td><span class="flag loss">赤字工事</span></td>
+                    </tr>
+                    <tr>
+                      <td>C邸 キッチン入替</td><td class="num">¥392,000</td><td class="num">¥520,000</td>
+                      <td><span class="flag ok">問題なし</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <button class="btn btn-primary demo-toggle" id="demoToggle" type="button">印をつけてみる</button>
+                <p class="demo-note">※ 見本です。印は断定ではありません。最後に見るのは、請求書を出した本人の仕事です。</p>
+              </div>
+              <div class="price-box">
+                <div class="row"><span>お試し</span><b>¥3,000</b></div>
+                <div class="row"><span>基本</span><b>¥9,500</b></div>
+                <div class="row"><span>ルール調整込（御社の科目・分け方に合わせて調整）</span><b>¥19,000</b></div>
+              </div>
+              <a class="btn btn-primary buy-btn" href="https://coconala.com/services/4543098" target="_blank" rel="noopener">ココナラで購入する</a>
+            </article>
+
+            <article class="product uc-card tab-panel" id="panel-photo" data-panel="photo" role="tabpanel" aria-labelledby="tab-photo" hidden>
+              
+              <div class="p-head">
+                <span class="label-box">写真</span>
+                <span class="badge uc">工事中</span>
+              </div>
+              <p class="kind">おすすめ ― 実際に楽になるもの</p>
+              <h3>まるっと写真台帳</h3>
+              <div class="uc-msg">
+                <span class="uc-title">ただいま開発中です</span>
+                <span>まだ売っていません。できあがった順に公開します。</span>
+              </div>
+              <p class="desc">撮り方は今のまま。スマホで撮って、提出前に並べ替えて台帳にする。その最後の作業だけを短くする道具として作っています。</p>
+              <ul class="points">
+                <li>撮影は今のスマホの使い方のまま</li>
+                <li>提出前の並べ替えと台帳づくりを短くする</li>
+                <li>撮影アプリの代わりにはなりません。整理だけです</li>
+              </ul>
+              <div class="price-box">
+                <div class="row"><span>お試し</span><b>¥3,000</b></div>
+                <div class="row"><span>標準</span><b>¥9,500</b></div>
+                <p class="planned">※ 開発中のため、価格は予定価格です。内容・価格は公開時に確定します。</p>
+              </div>
+            </article>
+
+            <article class="product tab-panel" id="panel-anzen" data-panel="anzen" role="tabpanel" aria-labelledby="tab-anzen" hidden>
+              <div class="hazard" aria-hidden="true"></div>
+              <div class="p-head">
+                <span class="label-box green">書類</span>
+                <span class="badge soon">販売中</span>
+              </div>
+              <p class="kind">おすすめ ― 実際に楽になるもの</p>
+              <h3>まるっと安全書類</h3>
+              <p class="desc">作業員名簿を、決めた項目と期限と比べて、空欄・期限切れ・名前や日付の食い違いを、提出前に見る道具です。小規模で下請けに入る会社向けです。対象は作業員名簿だけです。</p>
+              <ul class="points">
+                <li>空欄・期限切れ・食い違いを提出前に見る</li>
+                <li>直す箇所が分かる形で結果を出す</li>
+                <li>結果は、チェック結果と期限の一覧、提出用のきれいな名簿の形で出ます</li>
+              </ul>
+              <div class="price-box">
+                <div class="row"><span>お試し</span><b>¥3,000</b></div>
+                <div class="row"><span>標準</span><b>¥9,500</b></div>
+                
+              </div>
+              <a class="btn btn-primary buy-btn" href="https://coconala.com/services/4558742" target="_blank" rel="noopener">ココナラで購入する</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block wide-gap" id="tariff">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>料金は<span class="bar">4つだけ</span>です</h2>
+            <p>試す、標準、自社向けに直す、特注で調べる。価格はこの4つだけです。手をかける量が多いものほど、価格も上がります。迷ったら、まずお試しからで構いません。</p>
+          </div>
+
+          <div class="stairs">
+            <div class="step s1">
+              <div class="step-no">その1</div>
+              <div class="amount">¥3,000</div>
+              <h3>お試し</h3>
+              <p>道具の入口です。1回使ってみて、合うかどうか見てください。</p>
+            </div>
+            <div class="step s2">
+              <div class="step-no">その2</div>
+              <div class="amount">¥9,500</div>
+              <h3>標準・基本</h3>
+              <p>ガイドの完成品と、道具の標準版。買った日からそのまま使えます。</p>
+            </div>
+            <div class="step s3">
+              <div class="step-no">その3</div>
+              <div class="amount">¥19,000</div>
+              <h3>自社向け調整</h3>
+              <p>ガイドに御社の章を足す。原価表の科目や分け方を御社に合わせる。そういう調整のための価格です。</p>
+            </div>
+            <div class="step s4">
+              <div class="step-no">その4</div>
+              <div class="amount">¥38,500<small>〜</small></div>
+              <h3>特注調査</h3>
+              <p>ガイドの特注版だけです。テーマを決めて、ゼロから調べます。</p>
+            </div>
+          </div>
+          <p class="tariff-note">どの価格で買っても、次の「おまかせ初期設定」に進めます。進まない場合でも、追加料金はかかりません。</p>
+
+          <div class="price-table-wrap">
+          <table class="price-table" aria-label="商品別料金表">
+            <colgroup><col class="col-product" /><col class="col-content" /><col class="col-price" /></colgroup>
+            <thead>
+              <tr><th>商品</th><th>内容</th><th style="text-align:right">価格（税込）</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>AI導入まるわかりガイド</b><span class="mini-badge soon">販売中</span></td>
+                <td>完成品（本文＋画面の構成＋付録）<span class="asof">ガイドに出てくる料金は、2026年12月時点のものです</span></td>
+                <td class="price">¥9,500</td>
+              </tr>
+              <tr>
+                <td><b>AI導入まるわかりガイド</b></td>
+                <td>セミ特注（テーマを聞いて、御社向けの章を1本追加）</td>
+                <td class="price">¥19,000</td>
+              </tr>
+              <tr>
+                <td><b>AI導入まるわかりガイド</b></td>
+                <td>特注（テーマを聞いて、ゼロから調べて書きます）</td>
+                <td class="price">¥38,500〜</td>
+              </tr>
+              <tr>
+                <td><b>まるっと原価表</b><span class="mini-badge soon">販売中</span></td>
+                <td>お試し</td>
+                <td class="price">¥3,000</td>
+              </tr>
+              <tr>
+                <td><b>まるっと原価表</b></td>
+                <td>基本</td>
+                <td class="price">¥9,500</td>
+              </tr>
+              <tr>
+                <td><b>まるっと原価表</b></td>
+                <td>ルール調整込（御社の科目・分け方に合わせて調整）</td>
+                <td class="price">¥19,000</td>
+              </tr>
+              <tr>
+                <td><b>まるっと写真台帳</b><span class="mini-badge uc">工事中</span></td>
+                <td>お試し／標準（予定価格）</td>
+                <td class="price">¥3,000／¥9,500</td>
+              </tr>
+              <tr>
+                <td><b>まるっと安全書類</b><span class="mini-badge soon">販売中</span></td>
+                <td>お試し／標準</td>
+                <td class="price">¥3,000／¥9,500</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="setup">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>買ったあとの設定は、<span class="bar">まるっと建設がやります</span></h2>
+            <p>「道具は買った。でも科目の設定で止まった」――その止まり方をする会社が少なくありません。御社の科目や工事の分け方を聞いて、使える形にして渡します。</p>
+          </div>
+
+          <div class="plans cols3">
+            <div class="plan">
+              <h3>ライト</h3>
+              <p class="formal">構築ライト</p>
+              <p class="amount">¥49,800</p>
+              <ul>
+                <li>仕事は1つだけ</li>
+                <li>初期設定は、こちらでやります</li>
+                <li>使い方の手順メモ付き</li>
+                <li>渡してから30日間は、直しは無料です</li>
+              </ul>
+            </div>
+            <div class="plan reco">
+              <span class="reco-tag">おすすめ</span>
+              <h3>スタンダード</h3>
+              <p class="formal">構築スタンダード</p>
+              <p class="amount">¥79,800</p>
+              <ul>
+                <li>仕事は2つまで</li>
+                <li>初期設定は、こちらでやります</li>
+                <li>「AI導入まるわかりガイド」の自社向け読み解き付き</li>
+                <li>御社に合わせた進め方を決めて、書面で渡します</li>
+                <li>使い方の手順メモ付き／渡してから30日間は、直しは無料です</li>
+              </ul>
+            </div>
+            <div class="plan">
+              <h3>プレミアム</h3>
+              <p class="formal">構築プレミアム</p>
+              <p class="amount">¥149,800<small>〜</small></p>
+              <ul>
+                <li>スタンダードの内容を含む</li>
+                <li>御社向けの自動化の仕組みを、新しく作ることも含みます</li>
+                <li>内容は、お話を聞いてから会社ごとに決めます</li>
+              </ul>
+            </div>
+          </div>
+          <p class="plan-note">やり取りはメッセージだけです。電話・対面・訪問での対応はしていません。返信は<b>2営業日以内</b>が目安です。即答はできません。その代わり、読んでから返します。</p>
+        </div>
+      </section>
+
+      <section class="block tight" id="support">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>月額サポート ― <span class="bar">使い続けるための契約</span></h2>
+            <p>科目が増えた、分け方が変わった、「この明細、どっちの工事に入れる？」――そういう細かい行き詰まりを、月額で引き受けます。毎月の処理そのものを代わりにやる契約ではありません。</p>
+          </div>
+
+          <div class="plans cols2">
+            <div class="plan">
+              <h3>ライト</h3>
+              <p class="formal">伴走ライト</p>
+              <p class="amount">¥6,800<small>／月</small></p>
+              <ul>
+                <li>分け方が変わったら、直します</li>
+                <li>問い合わせ 月2件まで</li>
+              </ul>
+            </div>
+            <div class="plan reco">
+              <span class="reco-tag">3か月ごとの見直し付き</span>
+              <h3>スタンダード</h3>
+              <p class="formal">伴走スタンダード</p>
+              <p class="amount">¥12,800<small>／月</small></p>
+              <ul>
+                <li>分け方が変わったら、直します</li>
+                <li>問い合わせ 月5件まで</li>
+                <li>3か月ごとの見直し</li>
+                <li>毎月、集計を見てひと言お伝えします</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cap-note">
+            入れるのは、<b>「おまかせ初期設定」または「まるっと原価表（ルール調整込）」を買った会社だけ</b>です。数は<b>10社まで</b>。それ以上は受けません。返信が遅くなるくらいなら、最初から絞ります。
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="buyflow">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>購入から、<span class="bar">使い続けるまで</span>の流れ</h2>
+            <p>相談も、購入も、納品も、そのあとのサポートも。やり取りは、すべてココナラの中で行います。メールなど、ほかの連絡手段は使いません。</p>
+          </div>
+
+          <div class="flow-wrap">
+            <ol class="flow-steps">
+              <li class="flow-step is-entry">
+                <span class="flow-no">1 ― 相談・購入</span>
+                <strong>ココナラで相談して、買う</strong>
+                <span class="flow-desc">分からないことは、購入前にトークルームで聞けます。納得できたら、そのまま購入してください。</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-no">2 ― 納品</span>
+                <strong>名入れをして、お渡し</strong>
+                <span class="flow-desc">ガイドは、お買い上げの方のお名前と購入日を入れて、トークルームからファイルでお渡しします。</span>
+              </li>
+              <li class="flow-step is-main">
+                <span class="flow-no">3 ― 使う</span>
+                <strong>自分のパソコンで使う</strong>
+                <span class="flow-desc">道具は、お使いのパソコンの中で動きます。明細も写真も書類も、外に出ることはありません。</span>
+              </li>
+              <li class="flow-step">
+                <span class="flow-no">4 ― 任せる</span>
+                <strong>設定は、おまかせ初期設定へ</strong>
+                <span class="flow-desc">科目や分け方の設定で止まったら、こちらで使える形にして渡します。</span>
+              </li>
+              <li class="flow-step is-loop">
+                <span class="flow-no">5 ― 続ける</span>
+                <strong>月額サポートで続ける</strong>
+                <span class="flow-desc">分け方が変わった、迷った。そういう細かい行き詰まりを、月額で聞けます。</span>
+              </li>
+            </ol>
+            <p class="flow-note">電話・対面・訪問での対応はしていません。相談も、購入も、そのあとのやり取りも、すべてココナラのトークルームでのメッセージだけです。返信は2営業日以内が目安です。即答はできませんが、読んでから返します。</p>
+          </div>
+
+          <div class="guard-head">
+            <h3 class="rounded">お客様の情報を守るために、決めていること</h3>
+            <p>お名前や会社名、相談の内容、お金のこと。どれも、決めたやり方の外には出しません。</p>
+          </div>
+
+          <div class="safety">
+            <div class="safe-card">
+              <span class="safe-num">1</span>
+              <h3>やり取りは、お客様ごとに分かれています</h3>
+              <p>相談も納品も、そのお客様とのトークルームの中だけで行います。ほかのお客様の名前や相談内容が、別のやり取りに混ざることはありません。</p>
+            </div>
+            <div class="safe-card">
+              <span class="safe-num">2</span>
+              <h3>名入れは、ご注文と照らし合わせてから</h3>
+              <p>ガイドに入れるお名前と購入日は、ご注文の内容と照らし合わせて、間違いがないか確かめてから入れます。確かめ終わるまでは、お渡ししません。</p>
+            </div>
+            <div class="safe-card">
+              <span class="safe-num">3</span>
+              <h3>お金は、ココナラを通してだけ</h3>
+              <p>お支払いも返金も、すべてココナラを通します。こちらから、銀行振込などココナラの外でのお支払いをお願いすることはありません。返金の条件は出品ページに書いたとおりで、ご注文の記録をもとに確認します。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block wide-gap" id="safety">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>安心の<span class="bar">お約束</span></h2>
+            <p>道具はお客様のパソコンの中だけで動き、明細や会社の数字が外に出ることはありません。情報が漏れる心配のない形にしています。</p>
+            <p>ただ、お約束できないこともあります。できないことは、できないと、先に正直に書いておきます。</p>
+          </div>
+
+          <div class="safety">
+            <div class="safe-card">
+              <span class="safe-num">1</span>
+              <h3>明細は預かりません</h3>
+              <p>道具は、お使いのパソコンの中だけで動きます。明細がこちらに送られることはありません。ネットにつながなくても動くので、ネットにつながっていない事務所のパソコンでも使えます。</p>
+            </div>
+            <div class="safe-card">
+              <span class="safe-num">2</span>
+              <h3>設定や相談でも、実際の明細は扱いません</h3>
+              <p>おまかせ初期設定と月額サポートで扱うのは、科目や工事の分け方といった設定と、道具の進め方だけです。明細そのものや、金額の入った実際の数字は預かりません。</p>
+            </div>
+            <div class="safe-card">
+              <span class="safe-num">3</span>
+              <h3>見落としに、印をつけます</h3>
+              <p>印は、明細の形から拾った「請求のし忘れかも」という見落としです。請求漏れだと決めつけるものではありませんし、全部拾えるとも言いません。最後の確認は、お客様の側でお願いします。</p>
+            </div>
+          </div>
+
+          <div class="limit-box">
+            <h3 class="rounded">お約束できないこともあります</h3>
+            <p>見られるのは、取り込んだ明細の中だけです。明細に載っていない支払いは、こちらでは分かりません。摘要の書き方が明細ごとに大きく違うと、拾いきれないこともあります。あいまいなものは「問題なし」とは表示されず、「判定できない」と出ます。それでも、全部を拾えるわけではありません。月末の見落としを減らすための道具としてお使いください。</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <div class="cta">
+          <div class="cta-flex">
+            <div class="cta-text">
+              <h2 class="rounded">まずは、印がつくかどうかを見てください。</h2>
+              <p>ガイド・原価表・安全書類は、ココナラで販売中です。写真台帳は、できあがり次第出します。</p>
+              <div class="cta-buy">
+                <a class="btn btn-primary" href="https://coconala.com/services/4543092" target="_blank" rel="noopener">ガイドをココナラで見る</a>
+                <a class="btn btn-primary" href="https://coconala.com/services/4543098" target="_blank" rel="noopener">原価表をココナラで見る</a>
+                <a class="btn btn-primary" href="https://coconala.com/services/4558742" target="_blank" rel="noopener">安全書類をココナラで見る</a>
+              </div>
+              <p class="small">※ ボタンを押すと、ココナラの出品ページに移動します。購入とお支払いは、ココナラの中で行います。</p>
+            </div>
+            <div class="chara-inline" aria-hidden="true">
+              <svg viewBox="0 0 200 192" role="img" aria-label="案内するモグラのキャラクター">
+                <ellipse cx="100" cy="181" rx="58" ry="7" fill="#000000" opacity="0.30"/>
+                <ellipse cx="74" cy="176" rx="17" ry="6.5" fill="#FFB800"/>
+                <ellipse cx="126" cy="176" rx="17" ry="6.5" fill="#FFB800"/>
+                <path d="M54 104 C36 94 26 80 24 62" stroke="#FFB800" stroke-width="19" fill="none" stroke-linecap="round"/>
+                <path d="M54 104 C36 94 26 80 24 62" stroke="#3D3D3D" stroke-width="11" fill="none" stroke-linecap="round"/>
+                <path d="M146 110 C162 120 170 134 171 146" stroke="#FFB800" stroke-width="19" fill="none" stroke-linecap="round"/>
+                <path d="M146 110 C162 120 170 134 171 146" stroke="#3D3D3D" stroke-width="11" fill="none" stroke-linecap="round"/>
+                <path d="M100 52 C134 52 158 80 158 114 C158 148 134 172 100 172 C66 172 42 148 42 114 C42 80 66 52 100 52 Z" fill="#3D3D3D" stroke="#FFB800" stroke-width="5"/>
+                <ellipse cx="100" cy="153" rx="24" ry="14" fill="#F5EFE0" opacity="0.92"/>
+                <ellipse cx="23" cy="47" rx="14" ry="17" transform="rotate(-18 23 47)" fill="#FFF3D6" stroke="#141414" stroke-width="4"/>
+                <path d="M11 37 L7 27 M23 34 L23 23 M35 37 L39 27" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <ellipse cx="172" cy="152" rx="12" ry="15" transform="rotate(14 172 152)" fill="#FFF3D6" stroke="#141414" stroke-width="4"/>
+                <path d="M163 163 L159 172 M172 165 L172 175 M181 163 L185 172" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <ellipse cx="100" cy="121" rx="27" ry="18" fill="#8C8C8C"/>
+                <path d="M75 117 L63 112 M75 125 L64 126" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+                <path d="M125 117 L137 112 M125 125 L136 126" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+                <path d="M68 102 Q76 94 84 102" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <ellipse cx="124" cy="101" rx="3.4" ry="4.4" fill="#FFFFFF"/>
+                <ellipse cx="100" cy="113" rx="11.5" ry="8.5" fill="#F2A49C" stroke="#141414" stroke-width="3"/>
+                <circle cx="96.2" cy="113.5" r="1.3" fill="#D97B6E"/>
+                <circle cx="103.8" cy="113.5" r="1.3" fill="#D97B6E"/>
+                <path d="M89 130 Q100 142 111 130 Q100 136 89 130 Z" fill="#141414"/>
+                <path d="M47 93 C48 106 50 116 54 123" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <path d="M153 93 C152 106 150 116 146 123" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <rect x="91" y="21" width="18" height="20" rx="8" fill="#FFB800" stroke="#141414" stroke-width="4"/>
+                <path d="M45 90 C45 52 69 31 100 31 C131 31 155 52 155 90 Z" fill="#FFB800" stroke="#141414" stroke-width="4.5"/>
+                <rect x="34" y="82" width="132" height="15" rx="7.5" fill="#FFB800" stroke="#141414" stroke-width="4.5"/>
+                <path d="M63 63 C69 47 81 38 93 35" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.45"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <p class="fname">まるっと建設</p>
+        <p>by 2bnetworks</p>
+        <p>小規模建設会社のための、原価・安全書類・写真台帳の道具と、使い続けるための相談先です。</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // 漫画パネル：スクロールで軽く現れる
+        var panels = document.querySelectorAll('.panel');
+        if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('inview'); io.unobserve(e.target); } });
+          }, { threshold: 0.18 });
+          panels.forEach(function (p) { io.observe(p); });
+        } else {
+          panels.forEach(function (p) { p.classList.add('inview'); });
+        }
+        // 商品タブの切り替え
+        var tabBtns = document.querySelectorAll('.tab-btn');
+        var tabPanels = document.querySelectorAll('.tab-panel');
+        function activateTab(key) {
+          tabBtns.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === key ? 'true' : 'false'); });
+          tabPanels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== key; });
+        }
+        tabBtns.forEach(function (b) { b.addEventListener('click', function () { activateTab(b.getAttribute('data-tab')); }); });
+        // 橋渡しボタン：原価表タブを開いてデモへスクロールし、まだなら印をつける
+        var bridge = document.getElementById('bridgeDemoBtn');
+        if (bridge) {
+          bridge.addEventListener('click', function (e) {
+            e.preventDefault();
+            activateTab('genka');
+            var card = document.getElementById('demoCard');
+            var btn = document.getElementById('demoToggle');
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (card) {
+              setTimeout(function () { card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }, 30);
+            }
+            if (card && btn && !card.classList.contains('show-flags')) {
+              setTimeout(function () { btn.click(); }, reduce ? 80 : 700);
+            }
+          });
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        var card = document.getElementById('demoCard');
+        var btn = document.getElementById('demoToggle');
+        var on = false;
+        btn.addEventListener('click', function () {
+          on = !on;
+          card.classList.toggle('show-flags', on);
+          btn.textContent = on ? '印を消す' : '印をつけてみる';
+        });
+      })();
+    </script>
+  </body>
+</html>
