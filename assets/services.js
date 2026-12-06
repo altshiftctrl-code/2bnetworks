@@ -11,7 +11,8 @@ const SERVICES = [
     name: 'まるっと管理',
     desc: '小規模な賃貸管理会社向けに、毎月の家賃確認を楽にする道具を提供するサービス。銀行の入金CSVと契約台帳を突き合わせて未入金・金額違いに印をつける『まるっと家賃表』、敷金精算の下書きを作る『まるっと精算チェック』、入退去立会いの写真台帳『まるっと立会い台帳』と、実務の物差しをまとめた『賃貸管理まるわかりガイド』を準備中です。',
     status: 'soon',
-    href: '/marutto-kanri'
+    href: '/marutto-kanri',
+    theme: 'theme-kanri'
   },
   {
     icon: '🤖',
@@ -49,7 +50,7 @@ function renderServices(containerId, { placeholder = false } = {}) {
   const el = document.getElementById(containerId);
   if (!el) return;
   el.innerHTML = SERVICES.map(s => `
-    <a class="service-card" href="${s.href}">
+    <a class="service-card${s.theme ? ' ' + s.theme : ''}" href="${s.href}">
       <div class="service-icon">${s.icon}</div>
       <div class="service-name">${s.name}</div>
       <p class="service-desc">${s.desc}</p>

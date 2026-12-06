@@ -13,21 +13,22 @@
     <style>
 
       :root {
-        --bg: #FFFFFF;
+        --bg: #FCFAF3;
         --surface: #FFFFFF;
-        --ink: #141414;
+        --ink: #1B2E24;
         --muted: #55534C;
-        --accent: #FFB800;
-        --accent-dark: #D99A00;
-        --accent-ink: #141414;
-        --accent2: #141414;
-        --line: #E3DECB;
-        --line-dark: #141414;
-        --accent-soft: #FFECB3;
-        --accent2-soft: #F2F1EC;
+        --accent: #1E5B45;
+        --accent-dark: #17452F;
+        --accent-ink: #FFFFFF;
+        --accent2: #1B2E24;
+        --line: #DED6C0;
+        --line-dark: #1B2E24;
+        --accent-soft: #EFE5CB;
+        --accent2-soft: #EDF0E4;
+        --beige: #EFE5CB;
         --warn-soft: #FDECEC;
         --warn-ink: #B3402E;
-        --hazard: repeating-linear-gradient(45deg, var(--accent) 0 14px, #141414 14px 28px);
+        --hazard: repeating-linear-gradient(45deg, var(--accent) 0 14px, #EFE5CB 14px 28px);
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; overflow-x: clip; }
@@ -64,20 +65,20 @@
       .hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 44px; align-items: center; }
       .hero-grid > * { min-width: 0; }
       @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 30px; } }
-      .hero .audience { display: inline-block; background: var(--accent); border: 2px solid var(--accent); border-radius: 4px; padding: 5px 12px; font-size: 13px; font-weight: 800; color: var(--ink); margin-bottom: 20px; transform: rotate(-0.6deg); }
+      .hero .audience { display: inline-block; background: var(--accent); border: 2px solid var(--accent); border-radius: 4px; padding: 5px 12px; font-size: 13px; font-weight: 800; color: #FFFFFF; margin-bottom: 20px; transform: rotate(-0.6deg); }
       .hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.32; font-weight: 800; margin: 0 0 10px; color: #fff; }
-      .hero h1 .hl { background: var(--accent); color: var(--ink); padding: 0 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-      .hero .sub-name { font-size: 14px; color: var(--accent); font-weight: 700; margin: 0 0 16px; }
+      .hero h1 .hl { background: var(--accent); color: #FFFFFF; padding: 0 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+      .hero .sub-name { font-size: 14px; color: var(--beige); font-weight: 700; margin: 0 0 16px; }
       .hero p.lead { font-size: 17px; margin: 0 0 14px; max-width: 32em; color: #F7F4EA; }
       .hero p.lead2 { font-size: 15px; color: #D8D3C2; margin: 0 0 26px; max-width: 32em; }
       .hero .btn-ghost { background: transparent; color: #fff; border-color: #fff; }
       .hero .btn-primary { border-color: #fff; box-shadow: 3px 3px 0 rgba(255,255,255,.55); }
       /* キャラクター：黄色い丸パネルに大きく */
-      .hero-chara { background: var(--accent); border: 3px solid #000; border-radius: 18px; padding: 22px 18px 0; overflow: hidden; box-shadow: 8px 8px 0 rgba(255,184,0,.28); position: relative; }
+      .hero-chara { background: var(--beige); border: 3px solid var(--ink); border-radius: 18px; padding: 22px 18px 0; overflow: hidden; box-shadow: 8px 8px 0 rgba(30,91,69,.30); position: relative; }
       .hero-chara svg { width: 100%; height: auto; display: block; }
-      .chara-name-tag { position: absolute; top: 14px; left: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--ink); border: 2px solid #000; border-radius: 999px; padding: 5px 12px 6px; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 14px; line-height: 1.3; box-shadow: 2px 2px 0 #000; transform: rotate(-2deg); }
-      .chara-name-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); border: 1.5px solid #000; flex: 0 0 auto; }
-      .hero-chara .chara-strip { height: 14px; margin: 6px -18px 0; background: var(--hazard); border-top: 3px solid #000; }
+      .chara-name-tag { position: absolute; top: 14px; left: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--ink); border: 2px solid #1B2E24; border-radius: 999px; padding: 5px 12px 6px; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 14px; line-height: 1.3; box-shadow: 2px 2px 0 #1B2E24; transform: rotate(-2deg); }
+      .chara-name-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); border: 1.5px solid #1B2E24; flex: 0 0 auto; }
+      .hero-chara .chara-strip { height: 14px; margin: 6px -18px 0; background: var(--hazard); border-top: 3px solid #1B2E24; }
       @media (max-width: 860px) { .hero-chara { max-width: 420px; } }
       .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
       .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; padding: 12px 24px; font-weight: 800; font-size: 16px; text-decoration: none; cursor: pointer; min-height: 48px; font-family: "M PLUS Rounded 1c", sans-serif; }
@@ -92,13 +93,13 @@
 
       /* PC完結の約束バンド：ヒーロー直下、サービス全体の約束 */
       .pc-promise { background: var(--ink); color: #FFF9EC; border-radius: 10px; padding: 26px 24px 20px; display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin: 4px 0 12px; position: relative; overflow: hidden; }
-      .pc-promise::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(45deg, var(--accent) 0 14px, #2B2B2B 14px 28px); }
-      .pc-promise .pp-badge { background: var(--accent); color: var(--ink); font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 13.5px; border-radius: 4px; padding: 5px 12px; white-space: nowrap; }
+      .pc-promise::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(45deg, var(--accent) 0 14px, #EFE5CB 14px 28px); }
+      .pc-promise .pp-badge { background: var(--accent); color: #FFFFFF; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 13.5px; border-radius: 4px; padding: 5px 12px; white-space: nowrap; }
       .pc-promise p { margin: 0; font-size: 15.5px; flex: 1 1 480px; line-height: 1.75; }
       .pc-promise p b { color: var(--accent); }
 
       /* デモカード：掲示物のような硬い影 */
-      .demo-card { background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 6px 6px 0 rgba(43,43,43,.14); padding: 20px 22px 18px; max-width: 100%; margin-top: 8px; }
+      .demo-card { background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 6px 6px 0 rgba(27,46,36,.14); padding: 20px 22px 18px; max-width: 100%; margin-top: 8px; }
       @media (max-width: 480px) {
         .demo-card { padding: 16px 12px; }
         table.demo { font-size: 12.5px; table-layout: fixed; }
@@ -114,7 +115,7 @@
       .demo-card h3 { margin: 0 0 2px; font-size: 17px; }
       .demo-card .cap { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
       .demo-flow { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; flex-wrap: wrap; font-size: 13.5px; font-weight: 700; }
-      .chip { background: var(--accent-soft); border: 1.5px dashed #9A7B1E; border-radius: 4px; padding: 7px 12px; }
+      .chip { background: var(--accent-soft); border: 1.5px dashed #8C7134; border-radius: 4px; padding: 7px 12px; }
       .chip.green { background: var(--accent2-soft); border: 1.5px solid var(--accent2); color: var(--accent2); }
       .demo-flow .arrow { font-weight: 800; color: var(--muted); }
       table.demo { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -122,11 +123,11 @@
       table.demo th { font-size: 12.5px; color: var(--muted); font-weight: 700; }
       table.demo td.num, table.demo th.num { text-align: right; font-variant-numeric: tabular-nums; }
       .flag { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 3px; padding: 2px 8px; opacity: 0; transform: scale(0.85) rotate(-1deg); transition: opacity .35s, transform .35s; white-space: nowrap; }
-      .flag.suspect { background: #FFF0C2; color: #7A5600; border: 1.5px solid #9A7B1E; }
+      .flag.suspect { background: #F5EAD0; color: #7A5600; border: 1.5px solid #8C7134; }
       .flag.loss { background: var(--warn-soft); color: var(--warn-ink); border: 1.5px solid #C96A55; }
       .flag.ok { background: var(--accent2-soft); color: var(--accent2); border: 1.5px solid var(--accent2); }
       .demo-card.show-flags .flag { opacity: 1; transform: scale(1) rotate(-1deg); }
-      .demo-card.show-flags tr.row-suspect { background: #FFFBEB; }
+      .demo-card.show-flags tr.row-suspect { background: #F8F2E1; }
       .demo-card.show-flags tr.row-loss { background: #FDF3F1; }
       .demo-toggle { margin-top: 16px; width: 100%; }
       .demo-card .demo-note { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
@@ -146,8 +147,8 @@
       .tab-btn { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 15.5px; color: var(--ink); background: var(--surface); border: 2px solid var(--ink); border-radius: 8px; padding: 11px 16px; cursor: pointer; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
       .tab-btn .tab-name { min-width: 0; }
       .tab-btn:hover { background: var(--accent-soft); }
-      .tab-btn[aria-selected="true"] { background: var(--accent); }
-      .tab-btn .tab-uc { font-size: 11px; font-weight: 800; background: var(--ink); color: var(--accent); border-radius: 3px; padding: 2px 7px; white-space: nowrap; }
+      .tab-btn[aria-selected="true"] { background: var(--accent); color: #FFFFFF; }
+      .tab-btn .tab-uc { font-size: 11px; font-weight: 800; background: var(--ink); color: var(--beige); border-radius: 3px; padding: 2px 7px; white-space: nowrap; }
       .tab-panel[hidden] { display: none; }
       .tab-panel .demo-card { margin: 2px 0 18px; }
       @media (max-width: 640px) {
@@ -162,7 +163,7 @@
       .label-box.green { background: var(--accent2-soft); border-color: var(--accent2); color: var(--accent2); }
       .badge { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 3px; padding: 3px 10px; white-space: nowrap; }
       .badge.soon { background: var(--accent); color: var(--accent-ink); border: 1.5px solid var(--ink); }
-      .badge.uc { background: var(--ink); color: var(--accent); }
+      .badge.uc { background: var(--ink); color: var(--beige); }
       .product h3 { font-size: 21px; margin: 2px 0 6px; font-weight: 800; }
       .product .kind { font-size: 12.5px; color: var(--accent2); font-weight: 800; margin: 0 0 6px; letter-spacing: .04em; }
       .product p.desc { margin: 0 0 12px; font-size: 15px; }
@@ -173,16 +174,16 @@
       .product .price-box .row { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; padding: 3px 0; }
       .product .price-box .row b { font-variant-numeric: tabular-nums; white-space: nowrap; }
       .product .price-box .planned { font-size: 12px; color: var(--muted); margin-top: 6px; }
-      .hazard { height: 13px; margin: -24px -24px 16px; border-bottom: 1.5px solid var(--ink); border-top-left-radius: 8.5px; border-top-right-radius: 8.5px; background: repeating-linear-gradient(45deg, var(--accent) 0 16px, #2B2B2B 16px 32px); }
-      .product.uc-card { background: #FFFDF4; overflow: hidden; }
-      .uc-msg { background: var(--accent-soft); border: 1.5px dashed #9A7B1E; border-radius: 6px; padding: 11px 13px; font-size: 13.5px; margin-bottom: 14px; }
+      .hazard { height: 13px; margin: -24px -24px 16px; border-bottom: 1.5px solid var(--ink); border-top-left-radius: 8.5px; border-top-right-radius: 8.5px; background: repeating-linear-gradient(45deg, var(--accent) 0 16px, #EFE5CB 16px 32px); }
+      .product.uc-card { background: #FBF7EA; overflow: hidden; }
+      .uc-msg { background: var(--accent-soft); border: 1.5px dashed #8C7134; border-radius: 6px; padding: 11px 13px; font-size: 13.5px; margin-bottom: 14px; }
       .uc-msg .uc-title { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; display: block; margin-bottom: 2px; }
 
       /* タブの役割ラベル */
       .tab-btn .tab-role { font-size: 11px; font-weight: 800; border-radius: 3px; padding: 2px 7px; white-space: nowrap; line-height: 1.4; }
       .tab-btn .tab-role.entry { background: var(--ink); color: #FFF9EC; }
       .tab-btn .tab-role.tool { background: var(--accent2); color: #fff; }
-      .tab-btn[aria-selected="true"] .tab-role.entry { background: var(--ink); color: var(--accent); }
+      .tab-btn[aria-selected="true"] .tab-role.entry { background: var(--ink); color: var(--beige); }
       .tab-btn[aria-selected="true"] .tab-role.tool { background: var(--ink); color: #fff; }
 
       /* 流れ表示：知る → 始める → 任せる → 続ける → 特注へ */
@@ -221,9 +222,9 @@
       .step .amount small { font-size: 14px; font-weight: 700; }
       .step h3 { font-size: 16.5px; margin: 6px 0 6px; }
       .step p { font-size: 13.5px; color: #4A4D44; margin: 0; }
-      .step.s1 { border-top: 10px solid #FFE08A; }
+      .step.s1 { border-top: 10px solid #E7D9B4; }
       .step.s2 { border-top: 10px solid var(--accent); }
-      .step.s3 { border-top: 10px solid #E8A33D; }
+      .step.s3 { border-top: 10px solid #6E8B67; }
       .step.s4 { border-top: 10px solid var(--accent2); }
       .tariff-note { color: #45483F; font-size: 14.5px; margin-top: 18px; max-width: 640px; }
       .price-table-wrap { background: var(--surface); border: 1.5px solid var(--line-dark); border-radius: 8px; overflow: hidden; margin-top: 24px; }
@@ -236,8 +237,8 @@
       .price-table tr:last-child td { border-bottom: none; }
       .price-table td .asof { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
       .mini-badge { font-size: 11px; font-weight: 800; border-radius: 3px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
-      .mini-badge.soon { background: var(--accent); }
-      .mini-badge.uc { background: var(--ink); color: var(--accent); }
+      .mini-badge.soon { background: var(--accent); color: #FFFFFF; }
+      .mini-badge.uc { background: var(--ink); color: var(--beige); }
       @media (max-width: 640px) {
         .price-table thead { display: none; }
         .price-table, .price-table tbody, .price-table tr, .price-table td { display: block; width: 100%; }
@@ -255,7 +256,7 @@
       .tier-panel .tier-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
       .tier-panel .tier-name { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 16px; }
       .tier-panel .tier-price { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 14px; background: var(--accent-soft); border: 1.5px solid var(--ink); border-radius: 3px; padding: 2px 9px; white-space: nowrap; }
-      .tier-panel .scene { background: #FFFBEB; border: 1.5px solid var(--line); border-radius: 4px; padding: 8px 6px 2px; text-align: center; }
+      .tier-panel .scene { background: #F8F2E1; border: 1.5px solid var(--line); border-radius: 4px; padding: 8px 6px 2px; text-align: center; }
       .tier-panel .scene svg { width: 100%; height: auto; display: block; }
       .tier-panel .cap { font-size: 13.5px; color: #45483F; margin: 10px 0 0; line-height: 1.65; }
       .tier-note { font-size: 13.5px; color: #45483F; margin: 12px 0 0; }
@@ -310,8 +311,8 @@
       .panel { background: var(--surface); border: 2.5px solid var(--ink); border-radius: 6px; padding: 14px 14px 16px; display: flex; flex-direction: column; opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
       .panel.inview { opacity: 1; transform: translateY(0); }
       .panel:nth-child(2) { transition-delay: .08s; } .panel:nth-child(3) { transition-delay: .16s; } .panel:nth-child(4) { transition-delay: .24s; }
-      .panel .p-no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: var(--ink); color: var(--accent); border-radius: 50%; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 14px; margin-bottom: 10px; }
-      .panel .scene { background: #FFFBEB; border: 1.5px solid var(--line); border-radius: 4px; padding: 8px 6px 2px; text-align: center; }
+      .panel .p-no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: var(--ink); color: var(--beige); border-radius: 50%; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 14px; margin-bottom: 10px; }
+      .panel .scene { background: #F8F2E1; border: 1.5px solid var(--line); border-radius: 4px; padding: 8px 6px 2px; text-align: center; }
       .panel .scene svg { width: 100%; height: auto; display: block; }
       .bubble { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 9px 11px; font-size: 13.5px; font-weight: 700; line-height: 1.55; margin: 14px 2px 10px; font-family: "M PLUS Rounded 1c", sans-serif; }
       .bubble::after { content: ""; position: absolute; top: -9px; left: 28px; width: 14px; height: 14px; background: #fff; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); transform: rotate(45deg); }
@@ -322,7 +323,7 @@
       @media (max-width: 760px) { .check-wrap { grid-template-columns: 1fr; } }
       .check-wrap h3 { font-size: 22px; margin: 0 0 8px; line-height: 1.4; }
       .check-wrap .check-lead { font-size: 15px; color: #45483F; margin: 0; }
-      .check-list { list-style: none; margin: 0; padding: 18px 20px; background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 5px 5px 0 rgba(43,43,43,.12); }
+      .check-list { list-style: none; margin: 0; padding: 18px 20px; background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 5px 5px 0 rgba(27,46,36,.12); }
       .check-list li { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-bottom: 1px dotted var(--line); font-size: 15px; font-weight: 500; line-height: 1.6; }
       .check-list li:last-child { border-bottom: none; }
       .box-mark { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 3px; border: 2.5px solid var(--ink); border-radius: 4px; background: var(--accent-soft); position: relative; }
@@ -342,7 +343,7 @@
       .concept-item.accent-top { border-top: 8px solid var(--accent); }
       .concept-item.green-top { border-top: 8px solid var(--accent2); }
       .data-banner { margin-top: 14px; background: var(--ink); color: #FFF9EC; border-radius: 8px; padding: 14px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-      .data-banner .db-badge { background: var(--accent); color: var(--ink); font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 13px; border-radius: 4px; padding: 4px 10px; white-space: nowrap; }
+      .data-banner .db-badge { background: var(--accent); color: #FFFFFF; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 13px; border-radius: 4px; padding: 4px 10px; white-space: nowrap; }
       .data-banner p { margin: 0; font-size: 14.5px; }
       .concept-note { font-size: 15px; margin: 16px 0 0; max-width: 700px; }
 
@@ -370,7 +371,7 @@
 
       /* 末尾 */
       .cta { margin: 70px 0 0; background: var(--ink); color: #FFF9EC; border-radius: 14px; padding: 42px 28px 38px; position: relative; overflow: hidden; }
-      .cta::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 11px; background: repeating-linear-gradient(45deg, var(--accent) 0 16px, #2B2B2B 16px 32px); }
+      .cta::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 11px; background: repeating-linear-gradient(45deg, var(--accent) 0 16px, #EFE5CB 16px 32px); }
       .cta-flex { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
       .cta-flex .cta-text { flex: 1 1 420px; min-width: 0; }
       .cta .chara-inline { width: 168px; }
@@ -425,40 +426,32 @@
           </div>
 
           <div class="hero-chara">
-            <span class="chara-name-tag">モグまる</span>
-            <svg viewBox="0 0 200 192" role="img" aria-label="黄色いヘルメットをかぶったモグラのキャラクター「モグまる」">
-              <ellipse cx="100" cy="181" rx="58" ry="7" fill="#141414" opacity="0.10"/>
-              <circle cx="29" cy="176" r="8" fill="#262626"/>
-              <circle cx="171" cy="176" r="8" fill="#262626"/>
-              <circle cx="44" cy="180" r="5" fill="#262626"/>
-              <circle cx="156" cy="180" r="5" fill="#262626"/>
-              <ellipse cx="74" cy="176" rx="17" ry="6.5" fill="#262626"/>
-              <ellipse cx="126" cy="176" rx="17" ry="6.5" fill="#262626"/>
-              <path d="M146 104 C164 94 174 80 176 62" stroke="#141414" stroke-width="19" fill="none" stroke-linecap="round"/>
-              <path d="M146 104 C164 94 174 80 176 62" stroke="#3D3D3D" stroke-width="11" fill="none" stroke-linecap="round"/>
-              <path d="M54 110 C38 120 30 134 29 146" stroke="#141414" stroke-width="19" fill="none" stroke-linecap="round"/>
-              <path d="M54 110 C38 120 30 134 29 146" stroke="#3D3D3D" stroke-width="11" fill="none" stroke-linecap="round"/>
-              <path d="M100 52 C134 52 158 80 158 114 C158 148 134 172 100 172 C66 172 42 148 42 114 C42 80 66 52 100 52 Z" fill="#3D3D3D" stroke="#141414" stroke-width="5"/>
-              <ellipse cx="100" cy="153" rx="24" ry="14" fill="#F5EFE0" opacity="0.92"/>
-              <ellipse cx="177" cy="47" rx="14" ry="17" transform="rotate(18 177 47)" fill="#FFF3D6" stroke="#141414" stroke-width="4"/>
-              <path d="M165 37 L161 27 M177 34 L177 23 M189 37 L193 27" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <ellipse cx="28" cy="152" rx="12" ry="15" transform="rotate(-14 28 152)" fill="#FFF3D6" stroke="#141414" stroke-width="4"/>
-              <path d="M19 163 L15 172 M28 165 L28 175 M37 163 L41 172" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <ellipse cx="100" cy="121" rx="27" ry="18" fill="#8C8C8C"/>
-              <path d="M75 117 L63 112 M75 125 L64 126" stroke="#141414" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-              <path d="M125 117 L137 112 M125 125 L136 126" stroke="#141414" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-              <ellipse cx="76" cy="101" rx="3.4" ry="4.4" fill="#FFFFFF"/>
-              <ellipse cx="124" cy="101" rx="3.4" ry="4.4" fill="#FFFFFF"/>
-              <ellipse cx="100" cy="113" rx="11.5" ry="8.5" fill="#F2A49C" stroke="#141414" stroke-width="3"/>
-              <circle cx="96.2" cy="113.5" r="1.3" fill="#D97B6E"/>
-              <circle cx="103.8" cy="113.5" r="1.3" fill="#D97B6E"/>
-              <path d="M89 130 Q100 142 111 130 Q100 136 89 130 Z" fill="#141414"/>
-              <path d="M47 93 C48 106 50 116 54 123" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <path d="M153 93 C152 106 150 116 146 123" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <rect x="91" y="21" width="18" height="20" rx="8" fill="#FFB800" stroke="#141414" stroke-width="4"/>
-              <path d="M45 90 C45 52 69 31 100 31 C131 31 155 52 155 90 Z" fill="#FFB800" stroke="#141414" stroke-width="4.5"/>
-              <rect x="34" y="82" width="132" height="15" rx="7.5" fill="#FFB800" stroke="#141414" stroke-width="4.5"/>
-              <path d="M63 63 C69 47 81 38 93 35" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.45"/>
+            <span class="chara-name-tag">ふくまる</span>
+            <svg viewBox="0 0 200 192" role="img" aria-label="物件を見守るフクロウのキャラクター「ふくまる」">
+              <ellipse cx="100" cy="181" rx="58" ry="7" fill="#1B2E24" opacity="0.10"/>
+              <path d="M60 62 L50 30 L88 45 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M140 62 L150 30 L112 45 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M146 104 C164 94 174 80 176 62" stroke="#1B2E24" stroke-width="19" fill="none" stroke-linecap="round"/>
+              <path d="M146 104 C164 94 174 80 176 62" stroke="#17452F" stroke-width="11" fill="none" stroke-linecap="round"/>
+              <path d="M54 110 C38 120 30 134 29 146" stroke="#1B2E24" stroke-width="19" fill="none" stroke-linecap="round"/>
+              <path d="M54 110 C38 120 30 134 29 146" stroke="#17452F" stroke-width="11" fill="none" stroke-linecap="round"/>
+              <path d="M100 52 C134 52 158 80 158 114 C158 148 134 172 100 172 C66 172 42 148 42 114 C42 80 66 52 100 52 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="5"/>
+              <ellipse cx="100" cy="150" rx="24" ry="15" fill="#EFE5CB" opacity="0.95"/>
+              <path d="M14 169 Q100 181 186 167" stroke="#8A6D4F" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <path d="M148 171 Q160 159 175 156" stroke="#8A6D4F" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <ellipse cx="86" cy="168" rx="7" ry="4.5" fill="#D9A441" stroke="#1B2E24" stroke-width="2.5"/>
+              <ellipse cx="114" cy="168" rx="7" ry="4.5" fill="#D9A441" stroke="#1B2E24" stroke-width="2.5"/>
+              <ellipse cx="177" cy="47" rx="14" ry="17" transform="rotate(18 177 47)" fill="#EFE5CB" stroke="#1B2E24" stroke-width="4"/>
+              <path d="M165 37 L161 27 M177 34 L177 23 M189 37 L193 27" stroke="#1B2E24" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="28" cy="152" rx="12" ry="15" transform="rotate(-14 28 152)" fill="#EFE5CB" stroke="#1B2E24" stroke-width="4"/>
+              <path d="M19 163 L15 172 M28 165 L28 175 M37 163 L41 172" stroke="#1B2E24" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <circle cx="79" cy="99" r="21" fill="#F8F1DE" stroke="#1B2E24" stroke-width="3.5"/>
+              <circle cx="121" cy="99" r="21" fill="#F8F1DE" stroke="#1B2E24" stroke-width="3.5"/>
+              <circle cx="79" cy="100" r="6.8" fill="#1B2E24"/>
+              <circle cx="121" cy="100" r="6.8" fill="#1B2E24"/>
+              <circle cx="81.5" cy="97" r="2.3" fill="#FFFFFF"/>
+              <circle cx="123.5" cy="97" r="2.3" fill="#FFFFFF"/>
+              <path d="M100 107 L110 114 L100 123 L90 114 Z" fill="#D9A441" stroke="#1B2E24" stroke-width="2.5" stroke-linejoin="round"/>
             </svg>
             <div class="chara-strip"></div>
           </div>
@@ -485,22 +478,22 @@
             <article class="panel">
               <span class="p-no">1</span>
               <div class="scene" aria-hidden="true">
-                <svg viewBox="0 0 200 110" role="img" aria-label="請求書を見返すモグラ">
-                  <path d="M10 105 Q53 87 96 105 Z" fill="#141414"/>
-                  <path d="M53 31 C72 31 87 47 87 66 C87 85 72 100 53 100 C34 100 19 85 19 66 C19 47 34 31 53 31 Z" fill="#3D3D3D" stroke="#141414" stroke-width="3.5"/>
-                  <ellipse cx="53" cy="79" rx="15" ry="10" fill="#8C8C8C"/>
-                  <ellipse cx="40" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/><ellipse cx="66" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/>
-                  <ellipse cx="53" cy="73" rx="6.5" ry="4.8" fill="#F2A49C" stroke="#141414" stroke-width="2"/>
-                  <path d="M45 87 H61" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M25 61 C26 71 28 78 31 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <path d="M81 61 C80 71 78 78 75 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <rect x="47" y="17" width="12" height="13" rx="5" fill="#FFB800" stroke="#141414" stroke-width="2.6"/>
-                  <path d="M21 57 C21 36 35 24 53 24 C71 24 85 36 85 57 Z" fill="#FFB800" stroke="#141414" stroke-width="3"/>
-                  <rect x="13" y="50" width="80" height="10" rx="5" fill="#FFB800" stroke="#141414" stroke-width="3"/>
-                  <path d="M33 40 C37 32 43 28 49 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
-                  <path d="M84 76 Q98 84 108 80" stroke="#141414" stroke-width="6" fill="none" stroke-linecap="round"/>
-                  <rect x="104" y="20" width="62" height="54" fill="#fff" stroke="#141414" stroke-width="2.5"/><path d="M114 32 H156 M114 42 H156 M114 52 H138" stroke="#141414" stroke-width="2.5"/><circle cx="150" cy="62" r="11" fill="#FFECB3" stroke="#141414" stroke-width="2.5"/><path d="M150 56 V63 M150 67 V68" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M104 90 H170" stroke="#141414" stroke-width="2.5"/>
+                <svg viewBox="0 0 200 110" role="img" aria-label="請求書を見返すフクロウ">
+                  <path d="M10 105 Q53 87 96 105 Z" fill="#1B2E24"/>
+                  <path d="M30 42 L24 15 L50 27 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M76 42 L82 15 L56 27 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M53 31 C72 31 87 47 87 66 C87 85 72 100 53 100 C34 100 19 85 19 66 C19 47 34 31 53 31 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="3.5"/>
+                  <circle cx="41" cy="63" r="12.5" fill="#F8F1DE" stroke="#1B2E24" stroke-width="2.6"/>
+                  <circle cx="65" cy="63" r="12.5" fill="#F8F1DE" stroke="#1B2E24" stroke-width="2.6"/>
+                  <circle cx="41" cy="64" r="3.8" fill="#1B2E24"/>
+                  <circle cx="65" cy="64" r="3.8" fill="#1B2E24"/>
+                  <circle cx="42.4" cy="62.4" r="1.3" fill="#FFFFFF"/>
+                  <circle cx="66.4" cy="62.4" r="1.3" fill="#FFFFFF"/>
+                  <path d="M53 69 L59 74 L53 79.5 L47 74 Z" fill="#D9A441" stroke="#1B2E24" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M45 87 H61" stroke="#1B2E24" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M84 76 Q98 84 108 80" stroke="#1B2E24" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <rect x="104" y="20" width="62" height="54" fill="#fff" stroke="#1B2E24" stroke-width="2.5"/><path d="M114 32 H156 M114 42 H156 M114 52 H138" stroke="#1B2E24" stroke-width="2.5"/><circle cx="150" cy="62" r="11" fill="#EFE5CB" stroke="#1B2E24" stroke-width="2.5"/><path d="M150 56 V63 M150 67 V68" stroke="#1B2E24" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M104 90 H170" stroke="#1B2E24" stroke-width="2.5"/>
                 </svg>
               </div>
               <p class="bubble">今月の入金、全部合ってるかな…</p>
@@ -511,20 +504,20 @@
               <span class="p-no">2</span>
               <div class="scene" aria-hidden="true">
                 <svg viewBox="0 0 200 110" role="img" aria-label="工事ごとの儲けが分からない様子">
-                  <path d="M10 105 Q53 87 96 105 Z" fill="#141414"/>
-                  <path d="M53 31 C72 31 87 47 87 66 C87 85 72 100 53 100 C34 100 19 85 19 66 C19 47 34 31 53 31 Z" fill="#3D3D3D" stroke="#141414" stroke-width="3.5"/>
-                  <ellipse cx="53" cy="79" rx="15" ry="10" fill="#8C8C8C"/>
-                  <ellipse cx="40" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/><ellipse cx="66" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/>
-                  <ellipse cx="53" cy="73" rx="6.5" ry="4.8" fill="#F2A49C" stroke="#141414" stroke-width="2"/>
-                  <path d="M43 86 q5 -4.5 10 0 q5 4.5 10 0" stroke="#141414" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <path d="M25 61 C26 71 28 78 31 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <path d="M81 61 C80 71 78 78 75 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <rect x="47" y="17" width="12" height="13" rx="5" fill="#FFB800" stroke="#141414" stroke-width="2.6"/>
-                  <path d="M21 57 C21 36 35 24 53 24 C71 24 85 36 85 57 Z" fill="#FFB800" stroke="#141414" stroke-width="3"/>
-                  <rect x="13" y="50" width="80" height="10" rx="5" fill="#FFB800" stroke="#141414" stroke-width="3"/>
-                  <path d="M33 40 C37 32 43 28 49 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
-                  <text x="94" y="34" font-size="24" font-weight="800" fill="#141414">？</text><text x="120" y="24" font-size="17" font-weight="800" fill="#141414">？</text>
-                  <rect x="102" y="54" width="15" height="32" fill="#FFB800" stroke="#141414" stroke-width="2"/><rect x="124" y="68" width="15" height="18" fill="#fff" stroke="#141414" stroke-width="2"/><rect x="146" y="46" width="15" height="40" fill="#141414" stroke="#141414" stroke-width="2"/><path d="M98 90 H168" stroke="#141414" stroke-width="2.5"/>
+                  <path d="M10 105 Q53 87 96 105 Z" fill="#1B2E24"/>
+                  <path d="M30 42 L24 15 L50 27 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M76 42 L82 15 L56 27 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M53 31 C72 31 87 47 87 66 C87 85 72 100 53 100 C34 100 19 85 19 66 C19 47 34 31 53 31 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="3.5"/>
+                  <circle cx="41" cy="63" r="12.5" fill="#F8F1DE" stroke="#1B2E24" stroke-width="2.6"/>
+                  <circle cx="65" cy="63" r="12.5" fill="#F8F1DE" stroke="#1B2E24" stroke-width="2.6"/>
+                  <circle cx="41" cy="64" r="3.8" fill="#1B2E24"/>
+                  <circle cx="65" cy="64" r="3.8" fill="#1B2E24"/>
+                  <circle cx="42.4" cy="62.4" r="1.3" fill="#FFFFFF"/>
+                  <circle cx="66.4" cy="62.4" r="1.3" fill="#FFFFFF"/>
+                  <path d="M53 69 L59 74 L53 79.5 L47 74 Z" fill="#D9A441" stroke="#1B2E24" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M43 86 q5 -4.5 10 0 q5 4.5 10 0" stroke="#1B2E24" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <text x="94" y="34" font-size="24" font-weight="800" fill="#1B2E24">？</text><text x="120" y="24" font-size="17" font-weight="800" fill="#1B2E24">？</text>
+                  <rect x="102" y="54" width="15" height="32" fill="#1E5B45" stroke="#1B2E24" stroke-width="2"/><rect x="124" y="68" width="15" height="18" fill="#fff" stroke="#1B2E24" stroke-width="2"/><rect x="146" y="46" width="15" height="40" fill="#1B2E24" stroke="#1B2E24" stroke-width="2"/><path d="M98 90 H168" stroke="#1B2E24" stroke-width="2.5"/>
                 </svg>
               </div>
               <p class="bubble">この振込、どこの部屋の人…？</p>
@@ -534,21 +527,21 @@
             <article class="panel">
               <span class="p-no">3</span>
               <div class="scene" aria-hidden="true">
-                <svg viewBox="0 0 200 110" role="img" aria-label="書類の山とモグラ">
-                  <path d="M10 105 Q53 87 96 105 Z" fill="#141414"/>
-                  <path d="M53 31 C72 31 87 47 87 66 C87 85 72 100 53 100 C34 100 19 85 19 66 C19 47 34 31 53 31 Z" fill="#3D3D3D" stroke="#141414" stroke-width="3.5"/>
-                  <ellipse cx="53" cy="79" rx="15" ry="10" fill="#8C8C8C"/>
-                  <ellipse cx="40" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/><ellipse cx="66" cy="64" rx="2.3" ry="3" fill="#FFFFFF"/>
-                  <ellipse cx="53" cy="73" rx="6.5" ry="4.8" fill="#F2A49C" stroke="#141414" stroke-width="2"/>
-                  <circle cx="53" cy="86" r="2.8" fill="none" stroke="#141414" stroke-width="2.2"/>
-                  <path d="M25 61 C26 71 28 78 31 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <path d="M81 61 C80 71 78 78 75 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <rect x="47" y="17" width="12" height="13" rx="5" fill="#FFB800" stroke="#141414" stroke-width="2.6"/>
-                  <path d="M21 57 C21 36 35 24 53 24 C71 24 85 36 85 57 Z" fill="#FFB800" stroke="#141414" stroke-width="3"/>
-                  <rect x="13" y="50" width="80" height="10" rx="5" fill="#FFB800" stroke="#141414" stroke-width="3"/>
-                  <path d="M33 40 C37 32 43 28 49 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
-                  <path d="M96 26 q7 10 0 15 q-7 -5 0 -15" fill="#fff" stroke="#141414" stroke-width="2.2"/>
-                  <rect x="104" y="66" width="84" height="7" fill="#141414"/><rect x="112" y="34" width="52" height="32" fill="#fff" stroke="#141414" stroke-width="2.5" transform="rotate(-4 138 50)"/><rect x="120" y="22" width="52" height="32" fill="#FFECB3" stroke="#141414" stroke-width="2.5" transform="rotate(3 146 38)"/><path d="M128 32 H160 M128 40 H154" stroke="#141414" stroke-width="2.5"/>
+                <svg viewBox="0 0 200 110" role="img" aria-label="書類の山とフクロウ">
+                  <path d="M10 105 Q53 87 96 105 Z" fill="#1B2E24"/>
+                  <path d="M30 42 L24 15 L50 27 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M76 42 L82 15 L56 27 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M53 31 C72 31 87 47 87 66 C87 85 72 100 53 100 C34 100 19 85 19 66 C19 47 34 31 53 31 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="3.5"/>
+                  <circle cx="41" cy="63" r="12.5" fill="#F8F1DE" stroke="#1B2E24" stroke-width="2.6"/>
+                  <circle cx="65" cy="63" r="12.5" fill="#F8F1DE" stroke="#1B2E24" stroke-width="2.6"/>
+                  <circle cx="41" cy="64" r="3.8" fill="#1B2E24"/>
+                  <circle cx="65" cy="64" r="3.8" fill="#1B2E24"/>
+                  <circle cx="42.4" cy="62.4" r="1.3" fill="#FFFFFF"/>
+                  <circle cx="66.4" cy="62.4" r="1.3" fill="#FFFFFF"/>
+                  <path d="M53 69 L59 74 L53 79.5 L47 74 Z" fill="#D9A441" stroke="#1B2E24" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="53" cy="86" r="2.8" fill="none" stroke="#1B2E24" stroke-width="2.2"/>
+                  <path d="M96 26 q7 10 0 15 q-7 -5 0 -15" fill="#fff" stroke="#1B2E24" stroke-width="2.2"/>
+                  <rect x="104" y="66" width="84" height="7" fill="#1B2E24"/><rect x="112" y="34" width="52" height="32" fill="#fff" stroke="#1B2E24" stroke-width="2.5" transform="rotate(-4 138 50)"/><rect x="120" y="22" width="52" height="32" fill="#EFE5CB" stroke="#1B2E24" stroke-width="2.5" transform="rotate(3 146 38)"/><path d="M128 32 H160 M128 40 H154" stroke="#1B2E24" stroke-width="2.5"/>
                 </svg>
               </div>
               <p class="bubble">オーナーへの送金明細、また作り直しか…</p>
@@ -559,21 +552,19 @@
               <span class="p-no">4</span>
               <div class="scene" aria-hidden="true">
                 <svg viewBox="0 0 200 110" role="img" aria-label="夜に安全書類を作る様子">
-                  <circle cx="18" cy="16" r="9" fill="#FFB800" stroke="#141414" stroke-width="2.5"/><path d="M172 12 L175 21 L184 21 L177 27 L180 36 L172 31 L164 36 L167 27 L160 21 L169 21 Z" fill="#FFB800" stroke="#141414" stroke-width="1.8"/>
-                  <path d="M12 105 Q55 87 98 105 Z" fill="#141414"/>
-                  <path d="M55 31 C74 31 89 47 89 66 C89 85 74 100 55 100 C36 100 21 85 21 66 C21 47 36 31 55 31 Z" fill="#3D3D3D" stroke="#141414" stroke-width="3.5"/>
-                  <ellipse cx="55" cy="79" rx="15" ry="10" fill="#8C8C8C"/>
-                  <path d="M38 63 Q42.5 69 47 63" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M63 63 Q67.5 69 72 63" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                  <ellipse cx="55" cy="73" rx="6.5" ry="4.8" fill="#F2A49C" stroke="#141414" stroke-width="2"/>
-                  <path d="M47 87 q4 -3.5 8 0 q4 3.5 8 0" stroke="#141414" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <path d="M10 36 q6 9 0 14 q-6 -5 0 -14" fill="#fff" stroke="#141414" stroke-width="2"/>
-                  <path d="M27 61 C28 71 30 78 33 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <path d="M83 61 C82 71 80 78 77 84" stroke="#FFB800" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <rect x="49" y="17" width="12" height="13" rx="5" fill="#FFB800" stroke="#141414" stroke-width="2.6"/>
-                  <path d="M23 57 C23 36 37 24 55 24 C73 24 87 36 87 57 Z" fill="#FFB800" stroke="#141414" stroke-width="3"/>
-                  <rect x="15" y="50" width="80" height="10" rx="5" fill="#FFB800" stroke="#141414" stroke-width="3"/>
-                  <path d="M35 40 C39 32 45 28 51 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
-                  <rect x="102" y="34" width="62" height="46" fill="#fff" stroke="#141414" stroke-width="2.5"/><path d="M112 46 H154 M112 56 H154 M112 66 H140" stroke="#141414" stroke-width="2.5"/><rect x="102" y="84" width="70" height="6" fill="#141414"/>
+                  <circle cx="18" cy="16" r="9" fill="#D9A441" stroke="#1B2E24" stroke-width="2.5"/><path d="M172 12 L175 21 L184 21 L177 27 L180 36 L172 31 L164 36 L167 27 L160 21 L169 21 Z" fill="#D9A441" stroke="#1B2E24" stroke-width="1.8"/>
+                  <path d="M12 105 Q55 87 98 105 Z" fill="#1B2E24"/>
+                  <path d="M32 42 L26 15 L52 27 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M78 42 L84 15 L58 27 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M55 31 C74 31 89 47 89 66 C89 85 74 100 55 100 C36 100 21 85 21 66 C21 47 36 31 55 31 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="3.5"/>
+                  <circle cx="43" cy="63" r="12.5" fill="#F8F1DE" stroke="#1B2E24" stroke-width="2.6"/>
+                  <circle cx="67" cy="63" r="12.5" fill="#F8F1DE" stroke="#1B2E24" stroke-width="2.6"/>
+                  <path d="M38 63 Q45 68.5 52 63" stroke="#1B2E24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                  <path d="M62 63 Q69 68.5 76 63" stroke="#1B2E24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                  <path d="M55 69 L61 74 L55 79.5 L49 74 Z" fill="#D9A441" stroke="#1B2E24" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M47 87 q4 -3.5 8 0 q4 3.5 8 0" stroke="#1B2E24" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path d="M10 36 q6 9 0 14 q-6 -5 0 -14" fill="#fff" stroke="#1B2E24" stroke-width="2"/>
+                  <rect x="102" y="34" width="62" height="46" fill="#fff" stroke="#1B2E24" stroke-width="2.5"/><path d="M112 46 H154 M112 56 H154 M112 66 H140" stroke="#1B2E24" stroke-width="2.5"/><rect x="102" y="84" width="70" height="6" fill="#1B2E24"/>
                 </svg>
               </div>
               <p class="bubble">退去の精算、その傷いつからだっけ…</p>
@@ -649,39 +640,31 @@
 
           <div class="bridge">
             <div class="chara-inline" aria-hidden="true">
-              <svg viewBox="0 0 200 192" role="img" aria-label="見本へ案内するモグラのキャラクター">
-                <ellipse cx="100" cy="181" rx="58" ry="7" fill="#141414" opacity="0.10"/>
-                <circle cx="29" cy="176" r="8" fill="#262626"/>
-                <circle cx="171" cy="176" r="8" fill="#262626"/>
-                <circle cx="44" cy="180" r="5" fill="#262626"/>
-                <circle cx="156" cy="180" r="5" fill="#262626"/>
-                <ellipse cx="74" cy="176" rx="17" ry="6.5" fill="#262626"/>
-                <ellipse cx="126" cy="176" rx="17" ry="6.5" fill="#262626"/>
-                <path d="M146 104 C164 94 174 80 176 62" stroke="#141414" stroke-width="19" fill="none" stroke-linecap="round"/>
-                <path d="M146 104 C164 94 174 80 176 62" stroke="#3D3D3D" stroke-width="11" fill="none" stroke-linecap="round"/>
-                <path d="M54 110 C38 120 30 134 29 146" stroke="#141414" stroke-width="19" fill="none" stroke-linecap="round"/>
-                <path d="M54 110 C38 120 30 134 29 146" stroke="#3D3D3D" stroke-width="11" fill="none" stroke-linecap="round"/>
-                <path d="M100 52 C134 52 158 80 158 114 C158 148 134 172 100 172 C66 172 42 148 42 114 C42 80 66 52 100 52 Z" fill="#3D3D3D" stroke="#141414" stroke-width="5"/>
-                <ellipse cx="100" cy="153" rx="24" ry="14" fill="#F5EFE0" opacity="0.92"/>
-                <ellipse cx="177" cy="47" rx="14" ry="17" transform="rotate(18 177 47)" fill="#FFF3D6" stroke="#141414" stroke-width="4"/>
-                <path d="M165 37 L161 27 M177 34 L177 23 M189 37 L193 27" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <ellipse cx="28" cy="152" rx="12" ry="15" transform="rotate(-14 28 152)" fill="#FFF3D6" stroke="#141414" stroke-width="4"/>
-                <path d="M19 163 L15 172 M28 165 L28 175 M37 163 L41 172" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <ellipse cx="100" cy="121" rx="27" ry="18" fill="#8C8C8C"/>
-                <path d="M75 117 L63 112 M75 125 L64 126" stroke="#141414" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-                <path d="M125 117 L137 112 M125 125 L136 126" stroke="#141414" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-                <ellipse cx="76" cy="101" rx="3.4" ry="4.4" fill="#FFFFFF"/>
-                <ellipse cx="124" cy="101" rx="3.4" ry="4.4" fill="#FFFFFF"/>
-                <ellipse cx="100" cy="113" rx="11.5" ry="8.5" fill="#F2A49C" stroke="#141414" stroke-width="3"/>
-                <circle cx="96.2" cy="113.5" r="1.3" fill="#D97B6E"/>
-                <circle cx="103.8" cy="113.5" r="1.3" fill="#D97B6E"/>
-                <path d="M89 130 Q100 142 111 130 Q100 136 89 130 Z" fill="#141414"/>
-                <path d="M47 93 C48 106 50 116 54 123" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <path d="M153 93 C152 106 150 116 146 123" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <rect x="91" y="21" width="18" height="20" rx="8" fill="#FFB800" stroke="#141414" stroke-width="4"/>
-                <path d="M45 90 C45 52 69 31 100 31 C131 31 155 52 155 90 Z" fill="#FFB800" stroke="#141414" stroke-width="4.5"/>
-                <rect x="34" y="82" width="132" height="15" rx="7.5" fill="#FFB800" stroke="#141414" stroke-width="4.5"/>
-                <path d="M63 63 C69 47 81 38 93 35" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.45"/>
+              <svg viewBox="0 0 200 192" role="img" aria-label="見本へ案内するフクロウのキャラクター">
+                <ellipse cx="100" cy="181" rx="58" ry="7" fill="#1B2E24" opacity="0.10"/>
+                <path d="M60 62 L50 30 L88 45 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M140 62 L150 30 L112 45 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M146 104 C164 94 174 80 176 62" stroke="#1B2E24" stroke-width="19" fill="none" stroke-linecap="round"/>
+                <path d="M146 104 C164 94 174 80 176 62" stroke="#17452F" stroke-width="11" fill="none" stroke-linecap="round"/>
+                <path d="M54 110 C38 120 30 134 29 146" stroke="#1B2E24" stroke-width="19" fill="none" stroke-linecap="round"/>
+                <path d="M54 110 C38 120 30 134 29 146" stroke="#17452F" stroke-width="11" fill="none" stroke-linecap="round"/>
+                <path d="M100 52 C134 52 158 80 158 114 C158 148 134 172 100 172 C66 172 42 148 42 114 C42 80 66 52 100 52 Z" fill="#1E5B45" stroke="#1B2E24" stroke-width="5"/>
+                <ellipse cx="100" cy="150" rx="24" ry="15" fill="#EFE5CB" opacity="0.95"/>
+                <path d="M14 169 Q100 181 186 167" stroke="#8A6D4F" stroke-width="9" fill="none" stroke-linecap="round"/>
+                <path d="M148 171 Q160 159 175 156" stroke="#8A6D4F" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <ellipse cx="86" cy="168" rx="7" ry="4.5" fill="#D9A441" stroke="#1B2E24" stroke-width="2.5"/>
+                <ellipse cx="114" cy="168" rx="7" ry="4.5" fill="#D9A441" stroke="#1B2E24" stroke-width="2.5"/>
+                <ellipse cx="177" cy="47" rx="14" ry="17" transform="rotate(18 177 47)" fill="#EFE5CB" stroke="#1B2E24" stroke-width="4"/>
+                <path d="M165 37 L161 27 M177 34 L177 23 M189 37 L193 27" stroke="#1B2E24" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <ellipse cx="28" cy="152" rx="12" ry="15" transform="rotate(-14 28 152)" fill="#EFE5CB" stroke="#1B2E24" stroke-width="4"/>
+                <path d="M19 163 L15 172 M28 165 L28 175 M37 163 L41 172" stroke="#1B2E24" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <circle cx="79" cy="99" r="21" fill="#F8F1DE" stroke="#1B2E24" stroke-width="3.5"/>
+                <circle cx="121" cy="99" r="21" fill="#F8F1DE" stroke="#1B2E24" stroke-width="3.5"/>
+                <circle cx="79" cy="100" r="6.8" fill="#1B2E24"/>
+                <circle cx="121" cy="100" r="6.8" fill="#1B2E24"/>
+                <circle cx="81.5" cy="97" r="2.3" fill="#FFFFFF"/>
+                <circle cx="123.5" cy="97" r="2.3" fill="#FFFFFF"/>
+                <path d="M100 107 L110 114 L100 123 L90 114 Z" fill="#D9A441" stroke="#1B2E24" stroke-width="2.5" stroke-linejoin="round"/>
               </svg>
             </div>
             <p>どれどれ、突合ってどうなるのか見てみよう ― という方へ<small>言葉で読むより、1回押してみた方が早いと思います。下の「まるっと家賃表」の中で、見本の突合に実際に印をつけられます。</small></p>
@@ -1158,35 +1141,30 @@
               <p class="small">※ ココナラのボタンを押すと、出品者「2bnetworks」のプロフィールに移動します。購入とお支払いは、ココナラの中で行います。</p>
             </div>
             <div class="chara-inline" aria-hidden="true">
-              <svg viewBox="0 0 200 192" role="img" aria-label="案内するモグラのキャラクター">
+              <svg viewBox="0 0 200 192" role="img" aria-label="案内するフクロウのキャラクター">
                 <ellipse cx="100" cy="181" rx="58" ry="7" fill="#000000" opacity="0.30"/>
-                <ellipse cx="74" cy="176" rx="17" ry="6.5" fill="#FFB800"/>
-                <ellipse cx="126" cy="176" rx="17" ry="6.5" fill="#FFB800"/>
-                <path d="M54 104 C36 94 26 80 24 62" stroke="#FFB800" stroke-width="19" fill="none" stroke-linecap="round"/>
-                <path d="M54 104 C36 94 26 80 24 62" stroke="#3D3D3D" stroke-width="11" fill="none" stroke-linecap="round"/>
-                <path d="M146 110 C162 120 170 134 171 146" stroke="#FFB800" stroke-width="19" fill="none" stroke-linecap="round"/>
-                <path d="M146 110 C162 120 170 134 171 146" stroke="#3D3D3D" stroke-width="11" fill="none" stroke-linecap="round"/>
-                <path d="M100 52 C134 52 158 80 158 114 C158 148 134 172 100 172 C66 172 42 148 42 114 C42 80 66 52 100 52 Z" fill="#3D3D3D" stroke="#FFB800" stroke-width="5"/>
-                <ellipse cx="100" cy="153" rx="24" ry="14" fill="#F5EFE0" opacity="0.92"/>
-                <ellipse cx="23" cy="47" rx="14" ry="17" transform="rotate(-18 23 47)" fill="#FFF3D6" stroke="#141414" stroke-width="4"/>
-                <path d="M11 37 L7 27 M23 34 L23 23 M35 37 L39 27" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <ellipse cx="172" cy="152" rx="12" ry="15" transform="rotate(14 172 152)" fill="#FFF3D6" stroke="#141414" stroke-width="4"/>
-                <path d="M163 163 L159 172 M172 165 L172 175 M181 163 L185 172" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <ellipse cx="100" cy="121" rx="27" ry="18" fill="#8C8C8C"/>
-                <path d="M75 117 L63 112 M75 125 L64 126" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
-                <path d="M125 117 L137 112 M125 125 L136 126" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
-                <path d="M68 102 Q76 94 84 102" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
-                <ellipse cx="124" cy="101" rx="3.4" ry="4.4" fill="#FFFFFF"/>
-                <ellipse cx="100" cy="113" rx="11.5" ry="8.5" fill="#F2A49C" stroke="#141414" stroke-width="3"/>
-                <circle cx="96.2" cy="113.5" r="1.3" fill="#D97B6E"/>
-                <circle cx="103.8" cy="113.5" r="1.3" fill="#D97B6E"/>
-                <path d="M89 130 Q100 142 111 130 Q100 136 89 130 Z" fill="#141414"/>
-                <path d="M47 93 C48 106 50 116 54 123" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <path d="M153 93 C152 106 150 116 146 123" stroke="#FFB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <rect x="91" y="21" width="18" height="20" rx="8" fill="#FFB800" stroke="#141414" stroke-width="4"/>
-                <path d="M45 90 C45 52 69 31 100 31 C131 31 155 52 155 90 Z" fill="#FFB800" stroke="#141414" stroke-width="4.5"/>
-                <rect x="34" y="82" width="132" height="15" rx="7.5" fill="#FFB800" stroke="#141414" stroke-width="4.5"/>
-                <path d="M63 63 C69 47 81 38 93 35" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.45"/>
+                <path d="M60 62 L50 30 L88 45 Z" fill="#1E5B45" stroke="#EFE5CB" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M140 62 L150 30 L112 45 Z" fill="#1E5B45" stroke="#EFE5CB" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M54 104 C36 94 26 80 24 62" stroke="#EFE5CB" stroke-width="19" fill="none" stroke-linecap="round"/>
+                <path d="M54 104 C36 94 26 80 24 62" stroke="#17452F" stroke-width="11" fill="none" stroke-linecap="round"/>
+                <path d="M146 110 C162 120 170 134 171 146" stroke="#EFE5CB" stroke-width="19" fill="none" stroke-linecap="round"/>
+                <path d="M146 110 C162 120 170 134 171 146" stroke="#17452F" stroke-width="11" fill="none" stroke-linecap="round"/>
+                <path d="M100 52 C134 52 158 80 158 114 C158 148 134 172 100 172 C66 172 42 148 42 114 C42 80 66 52 100 52 Z" fill="#1E5B45" stroke="#EFE5CB" stroke-width="5"/>
+                <ellipse cx="100" cy="150" rx="24" ry="15" fill="#EFE5CB" opacity="0.95"/>
+                <path d="M14 169 Q100 181 186 167" stroke="#8A6D4F" stroke-width="9" fill="none" stroke-linecap="round"/>
+                <path d="M52 171 Q40 159 25 156" stroke="#8A6D4F" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <ellipse cx="86" cy="168" rx="7" ry="4.5" fill="#D9A441" stroke="#1B2E24" stroke-width="2.5"/>
+                <ellipse cx="114" cy="168" rx="7" ry="4.5" fill="#D9A441" stroke="#1B2E24" stroke-width="2.5"/>
+                <ellipse cx="23" cy="47" rx="14" ry="17" transform="rotate(-18 23 47)" fill="#EFE5CB" stroke="#1B2E24" stroke-width="4"/>
+                <path d="M11 37 L7 27 M23 34 L23 23 M35 37 L39 27" stroke="#1B2E24" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <ellipse cx="172" cy="152" rx="12" ry="15" transform="rotate(14 172 152)" fill="#EFE5CB" stroke="#1B2E24" stroke-width="4"/>
+                <path d="M163 163 L159 172 M172 165 L172 175 M181 163 L185 172" stroke="#1B2E24" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <circle cx="79" cy="99" r="21" fill="#F8F1DE" stroke="#1B2E24" stroke-width="3.5"/>
+                <circle cx="121" cy="99" r="21" fill="#F8F1DE" stroke="#1B2E24" stroke-width="3.5"/>
+                <path d="M67 100 Q79 91 91 100" stroke="#1B2E24" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <circle cx="121" cy="100" r="6.8" fill="#1B2E24"/>
+                <circle cx="123.5" cy="97" r="2.3" fill="#FFFFFF"/>
+                <path d="M100 107 L110 114 L100 123 L90 114 Z" fill="#D9A441" stroke="#1B2E24" stroke-width="2.5" stroke-linejoin="round"/>
               </svg>
             </div>
           </div>
