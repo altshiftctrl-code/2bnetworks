@@ -382,6 +382,10 @@
       .cta .soon-label { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 800; border-radius: 6px; border: 2px solid #FFF9EC; padding: 10px 24px; font-size: 16px; font-family: "M PLUS Rounded 1c", sans-serif; }
       .cta .small { font-size: 13px; color: #B9B09A; margin-top: 16px; margin-bottom: 0; }
       .buy-btn { margin-top: 16px; width: 100%; }
+      .set-box { margin-top: 18px; background: var(--bg); border: 1.5px solid var(--ink); border-radius: 8px; padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+      .set-box .set-info { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; }
+      .set-box .set-info b { font-family: "M PLUS Rounded 1c", sans-serif; font-size: 17px; }
+      .set-box .set-info span { font-size: 13.5px; }
       .cta-buy { display: flex; gap: 12px; flex-wrap: wrap; }
       .cta-buy .btn-primary { border-color: #fff; box-shadow: 3px 3px 0 rgba(255,255,255,.55); }
       footer.site { padding: 34px 0 48px; color: var(--muted); font-size: 13.5px; }
@@ -423,7 +427,7 @@
               <a class="btn btn-primary" href="#products">商品を見る</a>
               <a class="btn btn-ghost" href="#tariff">料金を見る</a>
             </div>
-            <p class="note">まるっと管理は、ただいま準備中です。最初の「まるっと家賃表」から順に、ココナラで販売を始めます。</p>
+            <p class="note">家賃表・対応記録・月次セットは、ココナラで販売中です。</p>
           </div>
 
           <div class="hero-chara">
@@ -716,23 +720,19 @@
           </div>
 
           <div class="tab-list" role="tablist" aria-label="商品を選ぶ">
-            <button class="tab-btn" type="button" role="tab" id="tab-chintai" data-tab="chintai" aria-selected="true" aria-controls="panel-chintai"><span class="tab-role tool">突合</span><span class="tab-name">まるっと家賃表</span><span class="tab-uc">準備中</span></button>
-            <button class="tab-btn" type="button" role="tab" id="tab-taiou" data-tab="taiou" aria-selected="false" aria-controls="panel-taiou"><span class="tab-role tool">記録</span><span class="tab-name">まるっと対応記録</span><span class="tab-uc">準備中</span></button>
+            <button class="tab-btn" type="button" role="tab" id="tab-chintai" data-tab="chintai" aria-selected="true" aria-controls="panel-chintai"><span class="tab-role tool">突合</span><span class="tab-name">まるっと家賃表</span><span class="tab-uc">販売中</span></button>
+            <button class="tab-btn" type="button" role="tab" id="tab-taiou" data-tab="taiou" aria-selected="false" aria-controls="panel-taiou"><span class="tab-role tool">記録</span><span class="tab-name">まるっと対応記録</span><span class="tab-uc">販売中</span></button>
             <button class="tab-btn" type="button" role="tab" id="tab-seisan" data-tab="seisan" aria-selected="false" aria-controls="panel-seisan"><span class="tab-role tool">精算</span><span class="tab-name">まるっと精算チェック</span><span class="tab-uc">準備中</span></button>
             <button class="tab-btn" type="button" role="tab" id="tab-koushin" data-tab="koushin" aria-selected="false" aria-controls="panel-koushin"><span class="tab-role tool">更新</span><span class="tab-name">まるっと更新タスク</span><span class="tab-uc">準備中</span></button>
             <button class="tab-btn" type="button" role="tab" id="tab-tachiai" data-tab="tachiai" aria-selected="false" aria-controls="panel-tachiai"><span class="tab-role tool">立会い</span><span class="tab-name">まるっと立会い台帳</span><span class="tab-uc">準備中</span></button>
             <button class="tab-btn" type="button" role="tab" id="tab-guide" data-tab="guide" aria-selected="false" aria-controls="panel-guide"><span class="tab-role entry">読み物</span><span class="tab-name">賃貸管理まるわかりガイド</span><span class="tab-uc">準備中</span></button>
           </div>
           <div class="tab-panels">
-            <article class="product tab-panel uc-card" id="panel-chintai" data-panel="chintai" role="tabpanel" aria-labelledby="tab-chintai">
+            <article class="product tab-panel" id="panel-chintai" data-panel="chintai" role="tabpanel" aria-labelledby="tab-chintai">
               <div class="hazard" aria-hidden="true"></div>
               <div class="p-head">
                 <span class="label-box green">突合</span>
-                <span class="badge uc">準備中</span>
-              </div>
-              <div class="uc-msg">
-                <span class="uc-title">ただいま出品の準備中です</span>
-                準備ができ次第、ココナラで販売を始めます。
+                <span class="badge soon">販売中</span>
               </div>
               <p class="kind">家賃の入金確認と突合</p>
               <h3>まるっと家賃表</h3>
@@ -783,18 +783,14 @@
               <div class="price-box">
                 <div class="row"><span>お試し（1物件分のみ）</span><b>¥3,000</b></div>
                 <div class="row"><span>標準</span><b>¥9,500</b></div>
-                <p class="planned">※ 価格は予定です（2026年12月時点）。販売開始時に、あらためてお知らせします。</p>
               </div>
+              <a class="btn btn-primary buy-btn" href="https://coconala.com/services/4560413" target="_blank" rel="noopener">ココナラで購入する</a>
             </article>
-            <article class="product tab-panel uc-card" id="panel-taiou" data-panel="taiou" role="tabpanel" aria-labelledby="tab-taiou" hidden>
+            <article class="product tab-panel" id="panel-taiou" data-panel="taiou" role="tabpanel" aria-labelledby="tab-taiou" hidden>
               <div class="hazard" aria-hidden="true"></div>
               <div class="p-head">
                 <span class="label-box green">記録</span>
-                <span class="badge uc">準備中</span>
-              </div>
-              <div class="uc-msg">
-                <span class="uc-title">ただいま作っています</span>
-                でき次第、ココナラで販売を始めます。
+                <span class="badge soon">販売中</span>
               </div>
               <p class="kind">対応の記録と、報告の材料づくり</p>
               <h3>まるっと対応記録</h3>
@@ -810,8 +806,8 @@
               <div class="price-box">
                 <div class="row"><span>お試し（1物件分のみ）</span><b>¥3,000</b></div>
                 <div class="row"><span>標準</span><b>¥9,500</b></div>
-                <p class="planned">※ 価格は予定です（2026年12月時点）。販売開始時に、あらためてお知らせします。</p>
               </div>
+              <a class="btn btn-primary buy-btn" href="https://coconala.com/services/4560430" target="_blank" rel="noopener">ココナラで購入する</a>
             </article>
 
             <article class="product tab-panel uc-card" id="panel-seisan" data-panel="seisan" role="tabpanel" aria-labelledby="tab-seisan" hidden>
@@ -925,7 +921,7 @@
         <div class="wrap">
           <div class="sec-head">
             <h2>料金は<span class="bar">4つだけ</span>です</h2>
-            <p>試す、標準、自社向けに直す、特注で調べる。価格はこの4つだけです。手をかける量が多いものほど、価格も上がります。迷ったら、まずお試しからで構いません。まるっと管理の商品は、ただいま準備中です。価格はすべて予定です。</p>
+            <p>試す、標準、自社向けに直す、特注で調べる。価格はこの4つだけです。手をかける量が多いものほど、価格も上がります。迷ったら、まずお試しからで構いません。家賃表・対応記録・月次セットは販売中です。その他の商品は準備中で、価格は予定です。</p>
           </div>
 
           <div class="stairs">
@@ -964,14 +960,19 @@
             </thead>
             <tbody>
               <tr>
-                <td><b>まるっと家賃表</b><span class="mini-badge uc">準備中</span></td>
+                <td><b>まるっと家賃表</b><span class="mini-badge soon">販売中</span></td>
                 <td>お試し（1物件分のみ）／標準</td>
                 <td class="price">¥3,000／¥9,500</td>
               </tr>
               <tr>
-                <td><b>まるっと対応記録</b><span class="mini-badge uc">準備中</span></td>
+                <td><b>まるっと対応記録</b><span class="mini-badge soon">販売中</span></td>
                 <td>お試し（1物件分のみ）／標準</td>
                 <td class="price">¥3,000／¥9,500</td>
+              </tr>
+              <tr>
+                <td><b>まるっと月次セット</b><span class="mini-badge soon">販売中</span></td>
+                <td>家賃表（標準）＋対応記録（標準）＋セット専用「月次報告の進め方」ガイド</td>
+                <td class="price">¥17,000</td>
               </tr>
               <tr>
                 <td><b>まるっと精算チェック</b><span class="mini-badge uc">準備中</span></td>
@@ -1005,6 +1006,13 @@
               </tr>
             </tbody>
           </table>
+          </div>
+          <div class="set-box">
+            <div class="set-info">
+              <b>まるっと月次セット</b>
+              <span>家賃表と対応記録で、月次報告の材料がそろいます。単品合計 ¥19,000 のところ、セットは ¥17,000（買い切り・月額なし）です。</span>
+            </div>
+            <a class="btn btn-primary" href="https://coconala.com/services/4560443" target="_blank" rel="noopener">月次セットをココナラで購入する</a>
           </div>
         </div>
       </section>
@@ -1173,13 +1181,14 @@
           <div class="cta-flex">
             <div class="cta-text">
               <h2 class="rounded">まずは、印がつくかどうかを見てください。</h2>
-              <p>まるっと管理は、ただいま準備中です。最初の「まるっと家賃表」から順に、ココナラで販売を始めます。販売が始まったら、このページからも案内します。</p>
-              <span class="soon-label">ただいま準備中です</span>
-              <div class="cta-buy" style="margin-top:16px">
-                <a class="btn btn-primary" href="https://coconala.com/users/6427177" target="_blank" rel="noopener">ココナラの出品一覧を見る</a>
+              <p>家賃表・対応記録・月次セットは、ココナラで販売中です。</p>
+              <div class="cta-buy">
+                <a class="btn btn-primary" href="https://coconala.com/services/4560413" target="_blank" rel="noopener">家賃表をココナラで見る</a>
+                <a class="btn btn-primary" href="https://coconala.com/services/4560430" target="_blank" rel="noopener">対応記録をココナラで見る</a>
+                <a class="btn btn-primary" href="https://coconala.com/services/4560443" target="_blank" rel="noopener">月次セットをココナラで見る</a>
                 <a class="btn btn-primary" href="/marutto">まるっと建設を見る</a>
               </div>
-              <p class="small">※ ココナラのボタンを押すと、出品者「2bnetworks」のプロフィールに移動します。購入とお支払いは、ココナラの中で行います。</p>
+              <p class="small">※ ボタンを押すと、ココナラの出品ページに移動します。購入とお支払いは、ココナラの中で行います。</p>
             </div>
             <div class="chara-inline" aria-hidden="true">
               <svg viewBox="0 0 200 192" role="img" aria-label="案内するフクロウのキャラクター">
