@@ -150,6 +150,16 @@
       .tab-btn .tab-uc { font-size: 11px; font-weight: 800; background: var(--ink); color: var(--accent); border-radius: 3px; padding: 2px 7px; white-space: nowrap; }
       .tab-panel[hidden] { display: none; }
       .tab-panel .demo-card { margin: 2px 0 18px; }
+      .sample-card { background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 6px 6px 0 rgba(43,43,43,.14); padding: 20px 22px 18px; margin: 2px 0 18px; }
+      .sample-card h3 { margin: 0 0 2px; font-size: 17px; }
+      .sample-card .cap { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+      .sample-pages { display: flex; gap: 12px; margin: 0 0 16px; }
+      .sample-pages a { flex: 1 1 0; display: block; }
+      .sample-pages img { width: 100%; height: auto; display: block; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; }
+      @media (max-width: 560px) {
+        .sample-card { padding: 16px 12px; }
+        .sample-pages { gap: 8px; }
+      }
       @media (max-width: 640px) {
         .tab-btn { flex: 1 1 calc(50% - 8px); font-size: 14.5px; padding: 10px 8px; row-gap: 5px; }
         .tab-btn .tab-name { order: 3; flex: 1 1 100%; text-align: center; line-height: 1.4; font-size: 12px; }
@@ -844,6 +854,16 @@
                 <div class="row"><span>セミ特注（テーマを聞いて、御社向けの章を1本追加）</span><b>¥19,000</b></div>
                 <div class="row"><span>特注（テーマを聞いて、ゼロから調べて書きます）</span><b>¥38,500〜</b></div>
                 <p class="planned">※ ガイドに出てくる料金は、2026年12月時点のものです。</p>
+              </div>
+              <div class="sample-card">
+                <h3 class="rounded">中身のサンプル ― 買う前に読めます</h3>
+                <p class="cap">サンプル集（PDF・全13ページ）です。完成品の立ち読み（表紙・目次・第1章）と、セミ特注・特注の見本が入っています。下のページ画像を押しても開けます。</p>
+                <div class="sample-pages">
+                  <a href="guide-samples.pdf" target="_blank" rel="noopener"><img src="assets/guide-sample-1.jpg" alt="ガイド サンプル集の表紙" loading="lazy" /></a>
+                  <a href="guide-samples.pdf" target="_blank" rel="noopener"><img src="assets/guide-sample-2.jpg" alt="ガイド完成品の目次ページ" loading="lazy" /></a>
+                  <a href="guide-samples.pdf" target="_blank" rel="noopener"><img src="assets/guide-sample-3.jpg" alt="ガイド完成品の第1章ページ" loading="lazy" /></a>
+                </div>
+                <a class="btn btn-ghost" href="guide-samples.pdf" target="_blank" rel="noopener">サンプル集を読む（PDF）</a>
               </div>
               <a class="btn btn-primary buy-btn" href="https://coconala.com/services/4543092" target="_blank" rel="noopener">ココナラで購入する</a>
             </article>
