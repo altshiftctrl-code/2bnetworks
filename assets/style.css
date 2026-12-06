@@ -234,19 +234,3 @@ footer p {
   background: #d9edf1;
   color: #0b5a66;
 }
-
-/* まるっと管理：深緑＋ベージュ（フクロウ「ふくまる」のライン） */
-.service-card.theme-kanri {
-  background: #FBF7EA;
-  border-color: #C9BFA3;
-  border-top: 6px solid #1E5B45;
-}
-
-.service-card.theme-kanri .service-name {
-  color: #17452F;
-}
-
-.service-card.theme-kanri .badge-soon {
-  background: #1E5B45;
-  color: #FFFFFF;
-}
